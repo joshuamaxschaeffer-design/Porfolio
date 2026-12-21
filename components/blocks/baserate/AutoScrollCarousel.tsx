@@ -173,7 +173,7 @@ export function AutoScrollCarousel({
   // hands horizontal touch gestures to the JS drag (pan-x let the browser
   // claim them and cancel the pointer stream) while vertical swipes scroll.
   return (
-    <div className="br-grab overflow-hidden" style={{ touchAction: 'pan-y' }}>
+    <div data-near-root className="br-grab overflow-hidden" style={{ touchAction: 'pan-y' }}>
       <motion.div
         ref={trackRef}
         className="flex w-max gap-5 py-1 select-none"
@@ -275,6 +275,19 @@ function VideoCard({ row }: { row: CarouselRow }) {
     )
     io.observe(v)
 
+    // PERF: nothing is fetched until the row is about a screen away. Three rows
+    // x three copies used to open nine video requests on page load.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        near.disconnect()
+        v.preload = 'metadata'
+        if (v.readyState === 0 && v.networkState !== v.NETWORK_LOADING) v.load()
+      },
+      { rootMargin: '800px 0px' },
+    )
+    near.observe(v.closest('[data-near-root]') ?? v)
+
     if (v.readyState >= 1) onMeta()
     return () => {
       stop = true
@@ -282,6 +295,7 @@ function VideoCard({ row }: { row: CarouselRow }) {
       v.removeEventListener('loadedmetadata', onMeta)
       v.removeEventListener('ended', onEnded)
       io.disconnect()
+      near.disconnect()
     }
   }, [start])
 
@@ -293,10 +307,7 @@ function VideoCard({ row }: { row: CarouselRow }) {
         src={row.video}
         muted
         playsInline
-        // metadata (not auto): don't fully download every demo video on page
-        // load. The play logic + IntersectionObserver above fetch the rest when
-        // the card is on/near screen. Keeps muted-autoplay intact.
-        preload="metadata"
+        preload="none"
       />
     </div>
   )

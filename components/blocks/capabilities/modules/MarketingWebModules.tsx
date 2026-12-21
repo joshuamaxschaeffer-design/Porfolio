@@ -1,6 +1,7 @@
 'use client'
 
 import { Reveal } from '../../../animation/Reveal'
+import { InViewVideo } from '@/components/media/InViewVideo'
 import { AnchorHeader, ModuleCaption } from './primitives'
 
 /** A desktop hero with a phone overlapping its corner — real responsive pair. */
@@ -74,14 +75,9 @@ export function MarketingWebModules({ dark = true }: { dark?: boolean }) {
             <Reveal key={a.label} delay={i * 40}>
               <figure className="overflow-hidden rounded-[var(--br-card-radius)] border border-white/10 bg-white">
                 {a.src.endsWith('.mp4') ? (
-                  <video
+                  <InViewVideo
                     src={a.src}
                     poster={a.src.replace('.mp4', '-poster.webp')}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
                     aria-label={a.label}
                     className="aspect-[3/5] w-full object-cover object-top"
                   />

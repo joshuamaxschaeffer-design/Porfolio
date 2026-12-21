@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { InViewVideo } from '@/components/media/InViewVideo'
 
 /**
  * AI PROTOTYPING — the closing panel of the Design Systems section.
@@ -24,41 +25,6 @@ export function AIPrototypingPanel({
   body?: string
   video?: string
 }) {
-  const ref = useRef<HTMLVideoElement>(null)
-
-  // PERF: don't eagerly download/play the prototype video on page load (it's
-  // far down the page). Start loading + playing only when it nears the
-  // viewport, and pause when it leaves. `preload="none"` keeps it off the
-  // initial network until then.
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    v.muted = true
-    const play = () => {
-      const p = v.play()
-      if (p && typeof p.catch === 'function') p.catch(() => {})
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            v.preload = 'auto'
-            if (v.readyState >= 2) play()
-            else {
-              v.load()
-              v.addEventListener('canplay', play, { once: true })
-            }
-          } else {
-            v.pause()
-          }
-        }
-      },
-      { rootMargin: '300px 0px' }, // start a bit before it scrolls in
-    )
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-
   return (
     <div className="br-container mt-28 md:mt-40">
       <h3 className="text-[20px] font-semibold uppercase leading-tight text-white md:text-[24px]">{title}</h3>
@@ -74,14 +40,9 @@ export function AIPrototypingPanel({
           className="absolute overflow-hidden rounded-xl border border-white/10 bg-[#0d0f15] shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)]"
           style={{ left: '36%', top: '8%', width: '60%', aspectRatio: '16 / 9' }}
         >
-          <video
-            ref={ref}
+          <InViewVideo
             className="pointer-events-none h-full w-full object-cover select-none"
             src={video}
-            muted
-            loop
-            playsInline
-            preload="none"
             controls={false}
             disablePictureInPicture
             controlsList="nodownload noplaybackrate noremoteplayback"
@@ -116,15 +77,9 @@ export function AIPrototypingPanel({
           className="absolute left-[44px] top-0 w-[720px] overflow-hidden rounded-l-xl border-y border-l border-white/10 bg-[#0d0f15] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] md:left-[calc(max(24px,(100vw-1443px)/2)+5rem)] md:w-[1040px] lg:w-[1240px]"
           style={{ maxWidth: 'none', aspectRatio: '16 / 9' }}
         >
-          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-          <video
+          <InViewVideo
             className="pointer-events-none h-full w-full max-w-none object-cover"
             src={video}
-            muted
-            autoPlay
-            loop
-            playsInline
-            preload="metadata"
             controls={false}
             disablePictureInPicture
             controlsList="nodownload"

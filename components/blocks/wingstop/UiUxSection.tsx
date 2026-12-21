@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { InViewVideo } from '@/components/media/InViewVideo'
 import { uiux as defaults } from './data'
 import { WsUxFlow } from './WsUxFlow'
 
@@ -173,25 +174,9 @@ function Improvement() {
 }
 
 function ImprovementVideo({ src, poster }: { src: string; poster?: string }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) el.play().catch(() => {})
-          else el.pause()
-        }
-      },
-      { threshold: 0.4 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
   return (
     <div className="overflow-hidden rounded-[14%/6.5%] bg-black shadow-[0_30px_70px_-12px_rgba(0,0,0,0.5)] ring-1 ring-black/10">
-      <video ref={ref} className="block aspect-[750/1624] w-full object-cover" src={src} poster={poster} muted loop playsInline controls={false} preload="metadata" />
+      <InViewVideo className="block aspect-[750/1624] w-full object-cover" src={src} poster={poster} />
     </div>
   )
 }

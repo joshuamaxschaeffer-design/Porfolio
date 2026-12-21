@@ -1,4 +1,5 @@
 import { hero } from './data'
+import { InViewVideo } from '@/components/media/InViewVideo'
 import { VisualPlaceholder } from './VisualPlaceholder'
 
 const DARK_VARS = {
@@ -13,12 +14,8 @@ const DARK_VARS = {
 export function HeroSection({ lead }: { lead?: string }) {
   return (
     <section id="overview" className="uf-dark relative overflow-hidden bg-[#1c1a17]" style={DARK_VARS}>
-      <video
+      <InViewVideo
         aria-hidden
-        autoPlay
-        muted
-        loop
-        playsInline
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.22]"
         src={hero.heroVideo}
       />
