@@ -1,7 +1,7 @@
 'use client'
 
 import { Reveal } from '../../../animation/Reveal'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 import { AnchorHeader, ModuleCaption } from './primitives'
 
 /** A desktop hero with a phone overlapping its corner — real responsive pair. */

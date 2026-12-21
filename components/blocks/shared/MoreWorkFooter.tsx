@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNearImages } from '@/components/media/useNearImages'
+import { useNearImages } from '@/components/lazy/useNearImages'
 import { BrandingScene } from '../baserate/branding/BrandingScene'
 import { RewardsStage } from '../panda/PremiumRewardsSection'
 import { BaserateLogo } from '../baserate/BaserateLogo'

@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNearImages } from '@/components/media/useNearImages'
+import { useNearImages } from '@/components/lazy/useNearImages'
 import { scope as defaults } from './data'
 
 /**
