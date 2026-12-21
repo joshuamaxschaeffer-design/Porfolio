@@ -156,7 +156,7 @@ export function ReaderScreen() {
         <span className="absolute right-[16px] top-[14px] flex h-[32px] w-[32px] items-center justify-center rounded-full" style={{ background: C.linen, color: C.text }}><Icon d={I.close} size={16} /></span>
         <div className="relative mt-[34px] h-[170px] overflow-hidden rounded-[16px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={neilNote.photo} alt="" className="h-full w-full object-cover" />
+          <img src={neilNote.photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={neilNote.avatar} alt="" className="relative -mt-[30px] ml-[14px] h-[60px] w-[60px] rounded-full border-[3px] object-cover" style={{ borderColor: '#fffaf2' }} />
