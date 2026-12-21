@@ -14,6 +14,8 @@ interface NavProps {
 /** Work case-study sections shown as a vertical glass pill dropdown.
  *  Capabilities is the catch-all. */
 const WORK_PILLS: WorkPill[] = [
+  // Unfold points at its home section until the case study is published.
+  { label: 'Unfold', href: '/#unfold' },
   { label: 'Baserate', href: '/work/baserate' },
   { label: 'Panda Express', href: '/work/panda-express' },
   { label: 'Wingstop', href: '/work/wingstop' },
