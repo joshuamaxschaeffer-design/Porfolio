@@ -59,7 +59,7 @@ export function ArchitectureSection(props: ArchitectureProps) {
           </div>
           <div className="order-1 overflow-hidden rounded-2xl border border-[var(--br-line)] bg-white lg:order-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={crystalization.image} alt="Crystalization" className="w-full" />
+            <img loading="lazy" decoding="async" src={crystalization.image} alt="Crystalization" className="w-full" />
           </div>
         </div>
       </div>

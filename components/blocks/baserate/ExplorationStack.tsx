@@ -175,14 +175,14 @@ export function ExplorationStack({
             >
               {isFront ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.image} alt={item.title} draggable={false} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-top' : 'object-contain'}`} />
+                <img loading="lazy" decoding="async" src={item.image} alt={item.title} draggable={false} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-top' : 'object-contain'}`} />
               ) : (
                 <>
                   {/* MOBILE: the under-card shows its REAL image (lightly
                       washed) so dragging the top card never reveals a blank
                       white panel. md+: clean white card-backs, as designed. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={item.image}
                     alt=""
                     aria-hidden

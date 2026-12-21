@@ -70,7 +70,7 @@ export function AppSection() {
               key={src}
               src={src}
               alt=""
-              loading="lazy"
+              loading="lazy" decoding="async"
               className="h-[460px] w-auto shrink-0 rounded-[20px] border border-white/15 object-contain [box-shadow:0_24px_50px_rgba(0,0,0,0.5)]"
             />
           ))}
@@ -155,11 +155,11 @@ function ComponentCard() {
           <div className="grid grid-cols-4 gap-2 rounded-xl border border-[#ebecf0] bg-[#f8f8fb] p-3">
             {defaults.components.icons.map((ic) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={ic} src={ic} alt="" className="h-8 w-8 object-contain" />
+              <img loading="lazy" decoding="async" key={ic} src={ic} alt="" className="h-8 w-8 object-contain" />
             ))}
             {defaults.components.icons.map((ic) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={ic + '2'} src={ic} alt="" className="h-8 w-8 object-contain opacity-40" />
+              <img loading="lazy" decoding="async" key={ic + '2'} src={ic} alt="" className="h-8 w-8 object-contain opacity-40" />
             ))}
           </div>
           <div className="rounded-xl border border-[#ebecf0] p-3">
@@ -192,7 +192,7 @@ function DesktopCard() {
             style={{ left: `${i * 12}%`, top: `${i * 14}%`, width: '78%', zIndex: 2 - i }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s} alt={defaults.desktop.title} loading="lazy" className="block w-full object-cover object-top" />
+            <img src={s} alt={defaults.desktop.title} loading="lazy" decoding="async" className="block w-full object-cover object-top" />
           </div>
         ))}
       </div>
@@ -211,7 +211,7 @@ function Phone({ src, dim = false }: { src: string; dim?: boolean }) {
     >
       <div className="relative h-full w-full overflow-hidden rounded-[12%/6%] bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" draggable={false} loading="lazy" className="pointer-events-none h-full w-full object-cover object-top" />
+        <img src={src} alt="" draggable={false} loading="lazy" decoding="async" className="pointer-events-none h-full w-full object-cover object-top" />
       </div>
       {/* notch */}
       <div className="absolute left-1/2 top-[3.5%] h-[1.6%] w-[34%] -translate-x-1/2 rounded-full bg-[#0c0d0d]" />

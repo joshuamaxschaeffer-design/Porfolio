@@ -74,7 +74,7 @@ export function AboutPage() {
                 {/* iso illustration — centered */}
                 <div className="mb-5 flex aspect-square w-1/3 max-w-[120px] items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.img} alt="" aria-hidden className="h-full w-full object-contain" />
+                  <img loading="lazy" decoding="async" src={c.img} alt="" aria-hidden className="h-full w-full object-contain" />
                 </div>
                 <h2 className="text-[16px] font-medium uppercase leading-snug tracking-[0.01em] text-[var(--br-ink)]">
                   {c.title}
@@ -118,7 +118,7 @@ export function AboutPage() {
                 {/* faint sketches photo — the same logo image used on the home
                     page. It IS the panel background (no solid fill above it). */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <img loading="lazy" decoding="async"
                   src="/home/about/cta-sketches.webp"
                   alt=""
                   aria-hidden

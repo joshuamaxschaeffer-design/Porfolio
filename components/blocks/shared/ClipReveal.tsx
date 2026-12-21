@@ -57,7 +57,7 @@ export function ClipReveal({
         <motion.div className="h-full w-full" style={reduce ? undefined : { scale }}>
           {src ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt={alt} className="h-full w-full object-cover" draggable={false} />
+            <img loading="lazy" decoding="async" src={src} alt={alt} className="h-full w-full object-cover" draggable={false} />
           ) : (
             children
           )}

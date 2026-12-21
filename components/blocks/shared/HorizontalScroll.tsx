@@ -53,7 +53,7 @@ function Panel({ panel, stacked }: { panel: HScrollPanel; stacked?: boolean }) {
       <div className="overflow-hidden rounded-[var(--br-card-radius)] border border-[var(--br-line)]" style={{ aspectRatio: '16 / 10' }}>
         {panel.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={panel.src} alt={panel.title ?? ''} draggable={false} className="h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" src={panel.src} alt={panel.title ?? ''} draggable={false} className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full w-full flex-col justify-end p-7" style={{ background: `linear-gradient(145deg, ${panel.accent ?? 'var(--br-ink)'} 0%, #070e2c 130%)` }}>
             {panel.meta ? <span className="br-data text-[12px] uppercase tracking-[0.14em] text-white/70">{panel.meta}</span> : null}

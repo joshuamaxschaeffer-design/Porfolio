@@ -73,7 +73,7 @@ export function ChallengeLockedGate({
         <div className="absolute inset-x-0 bottom-0 top-[180px] flex gap-5 px-6">
           {BACKDROP.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <img loading="lazy" decoding="async"
               key={src}
               src={src}
               alt=""

@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNearImages } from '@/components/media/useNearImages'
 import { BrandingScene } from '../baserate/branding/BrandingScene'
 import { RewardsStage } from '../panda/PremiumRewardsSection'
 import { BaserateLogo } from '../baserate/BaserateLogo'
@@ -142,7 +143,7 @@ function PandaCard() {
         logo={
           <span className="flex h-[clamp(48px,15cqw,96px)] w-[clamp(48px,15cqw,96px)] items-center justify-center rounded-full bg-white shadow-lg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/panda/panda-logo.svg" alt="Panda Express" className="h-[62%] w-[62%] object-contain" draggable={false} />
+            <img loading="lazy" decoding="async" src="/panda/panda-logo.svg" alt="Panda Express" className="h-[62%] w-[62%] object-contain" draggable={false} />
           </span>
         }
         title="Panda Express App"
@@ -207,7 +208,7 @@ function WingstopCard() {
       <div className="flex h-full w-full items-center justify-center" style={{ transform: `rotate(${c.rot}deg)` }}>
         <div style={{ width: `${c.imgPct}%`, aspectRatio: '1', filter: `drop-shadow(${c.shadow})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={c.src} alt="" aria-hidden draggable={false} className="h-full w-full object-contain" />
+          <img loading="lazy" decoding="async" src={c.src} alt="" aria-hidden draggable={false} className="h-full w-full object-contain" />
         </div>
       </div>
     </div>
@@ -237,7 +238,7 @@ function WingstopCard() {
             bg="#00a653"
             logo={
               // eslint-disable-next-line @next/next/no-img-element
-              <img src="/home/wingstop/wingd-logo.webp" alt="Wingstop" className="w-[50%] object-contain" draggable={false} />
+              <img loading="lazy" decoding="async" src="/home/wingstop/wingd-logo.webp" alt="Wingstop" className="w-[50%] object-contain" draggable={false} />
             }
             title="App + Digital"
             pills={['Lead Design', 'Art Director', 'UX', 'UI']}
@@ -271,7 +272,7 @@ function SamsungCard() {
         bg="#000000"
         logo={
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/samsung/brand/samsung-wordmark-white.svg" alt="Samsung" className="w-[58%] object-contain" draggable={false} />
+          <img loading="lazy" decoding="async" src="/samsung/brand/samsung-wordmark-white.svg" alt="Samsung" className="w-[58%] object-contain" draggable={false} />
         }
         title="Digital + Social"
         pills={['Design', 'UI', 'UX', 'Social Posts']}
@@ -363,6 +364,7 @@ const CARDS: { key: CardKey; node: React.ReactNode }[] = [
 export function MoreWorkFooter({ currentSlug, heading = 'More Work' }: MoreWorkFooterProps) {
   const cards = CARDS.filter((c) => c.key !== currentSlug)
   const trackRef = useRef<HTMLDivElement>(null)
+  useNearImages(trackRef)
   const [spacerW, setSpacerW] = useState(0)
   const [canLeft, setCanLeft] = useState(false)
   const [canRight, setCanRight] = useState(false)

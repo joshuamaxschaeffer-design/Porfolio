@@ -170,7 +170,7 @@ function AppStoreGallery({ screens, alts }: { screens: string[]; alts?: string[]
               alt={alts?.[i] ?? ''}
               width={1240}
               height={2684}
-              loading="lazy"
+              loading="lazy" decoding="async"
               className="block w-full"
             />
           </li>
@@ -225,7 +225,7 @@ export function MvpLaunchBento({
         <div className="relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden rounded-[10px] bg-[var(--px-red)] text-white shadow-[0_18px_44px_-18px_rgba(0,0,0,0.5)] lg:min-h-0 lg:col-span-5 lg:row-span-2">
           {/* background composition */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <img loading="lazy" decoding="async"
             src={d.flagship.image}
             alt="Panda Express ordering on the phone app and the web checkout — one experience across surfaces"
             width={1600}

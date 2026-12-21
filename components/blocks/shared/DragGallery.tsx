@@ -67,7 +67,7 @@ function Card({ card }: { card: GalleryCard }) {
       >
         {card.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={card.src} alt={card.title ?? ''} draggable={false} className="pointer-events-none h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" src={card.src} alt={card.title ?? ''} draggable={false} className="pointer-events-none h-full w-full object-cover" />
         ) : (
           <div className="flex h-full w-full items-end p-6" style={{ background: `linear-gradient(140deg, ${card.accent ?? 'var(--br-pill)'} 0%, #ffffff 135%)` }}>
             <span className="br-data text-[12px] uppercase tracking-[0.12em] text-[var(--br-muted)]">{card.meta}</span>

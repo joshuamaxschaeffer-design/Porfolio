@@ -173,7 +173,7 @@ function AngledScreen({ page, reduce, index }: { page: DeckPage; reduce: boolean
           }
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={page.src} alt={`${page.label} — pandaexpress.com`} draggable={false} className="block w-full select-none" />
+          <img loading="lazy" decoding="async" src={page.src} alt={`${page.label} — pandaexpress.com`} draggable={false} className="block w-full select-none" />
         </div>
       </div>
       <style>{`
@@ -326,7 +326,7 @@ function WireframeCard({
           src={page.src}
           alt={`${page.label} page design`}
           draggable={false}
-          loading="lazy"
+          loading="lazy" decoding="async"
           className="block w-full select-none"
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#0d0d0f]" style={{ opacity: darken }} />

@@ -221,7 +221,7 @@ export function RewardsStage({ className, hovered = false }: { className?: strin
       >
         <div style={{ width: '70.50%', height: '82.06%', transform: 'rotate(22.41deg)' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${P}/phone2-back-shadow.webp`} alt="" aria-hidden className="h-full w-full max-w-none object-cover" />
+          <img loading="lazy" decoding="async" src={`${P}/phone2-back-shadow.webp`} alt="" aria-hidden className="h-full w-full max-w-none object-cover" />
         </div>
       </motion.div>
       {/* FRONT phone's back/ambient shadow (Phone 1 back shadow) — rot −26.51°, op .30 */}
@@ -232,12 +232,14 @@ export function RewardsStage({ className, hovered = false }: { className?: strin
       >
         <div style={{ width: '69.11%', height: '79.63%', transform: 'rotate(-26.51deg)' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${P}/phone1-back-shadow.webp`} alt="" aria-hidden className="h-full w-full max-w-none object-cover" />
+          <img loading="lazy" decoding="async" src={`${P}/phone1-back-shadow.webp`} alt="" aria-hidden className="h-full w-full max-w-none object-cover" />
         </div>
       </motion.div>
 
       {/* BACK phone (Phone 2) */}
       <motion.img
+        loading="lazy"
+        decoding="async"
         data-anim="premium-phone2"
         src={`${P}/phone2.webp`}
         alt="Panda Rewards — upgrade to premium entrée screen"
@@ -268,6 +270,8 @@ export function RewardsStage({ className, hovered = false }: { className?: strin
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <motion.img
+          loading="lazy"
+          decoding="async"
           src={`${P}/phone1-shadow.webp`}
           alt=""
           aria-hidden
@@ -278,6 +282,8 @@ export function RewardsStage({ className, hovered = false }: { className?: strin
 
       {/* FRONT phone (Phone 1) */}
       <motion.img
+        loading="lazy"
+        decoding="async"
         data-anim="premium-phone1"
         src={`${P}/phone1.webp`}
         alt="Panda Rewards — 520 Panda Points home screen"

@@ -90,7 +90,7 @@ function TableWithScreens() {
           viewport instead of over-pulling on small screens. */}
       <div className="-mt-[2%]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <img loading="lazy" decoding="async"
           src={`${W}/${inStore.device.file}`}
           alt={inStore.device.alt}
           width={inStore.device.w}
@@ -118,7 +118,7 @@ function TableWithScreens() {
               style={{ boxShadow: '0 50px 90px -28px rgba(0,0,0,0.7)' }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${W}/${s.file}`} alt={s.alt} loading="lazy" className="block w-full" />
+              <img src={`${W}/${s.file}`} alt={s.alt} loading="lazy" decoding="async" className="block w-full" />
             </figure>
           ))}
         </div>

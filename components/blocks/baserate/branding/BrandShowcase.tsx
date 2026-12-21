@@ -27,7 +27,7 @@ function JournalyticPalette() {
     <div className="flex h-full flex-col p-5 md:p-[6.6%]">
       {/* gradient swatch band — Joshua's "Colored bar" export (radius baked in) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/baserate/branding/colored-bar.webp" alt="" className="h-auto w-full flex-none" />
+      <img loading="lazy" decoding="async" src="/baserate/branding/colored-bar.webp" alt="" className="h-auto w-full flex-none" />
       {/* chips — exact Figma values */}
       <div className="mt-5 grid flex-none grid-cols-4 gap-3 md:mt-[4.5%] md:h-[19%]">
         {['#000000', '#277FA0', '#E6C45C', '#F4F1EF'].map((c) => (
@@ -128,14 +128,14 @@ export function BrandShowcase({ theme }: { theme: 'journalytic' | 'baserate' }) 
                 style={{ flex: '395 1 0%' }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={wordmark} alt={`${theme} wordmark`} className="h-auto max-h-[58%] w-[70%] object-contain brightness-0 invert" />
+                <img loading="lazy" decoding="async" src={wordmark} alt={`${theme} wordmark`} className="h-auto max-h-[58%] w-[70%] object-contain brightness-0 invert" />
               </div>
               <div
                 className="flex aspect-square items-center justify-center bg-black"
                 style={{ flex: '148 1 0%' }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={glyph} alt="" className={`h-[46%] w-[46%] object-contain ${j ? 'brightness-0 invert' : ''}`} />
+                <img loading="lazy" decoding="async" src={glyph} alt="" className={`h-[46%] w-[46%] object-contain ${j ? 'brightness-0 invert' : ''}`} />
               </div>
             </div>
             {/* row 2: icon on white + wordmark on white (colored for Journalytic) */}
@@ -145,14 +145,14 @@ export function BrandShowcase({ theme }: { theme: 'journalytic' | 'baserate' }) 
                 style={{ flex: '148 1 0%' }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={glyphOnWhite} alt="" className={`h-[46%] w-[46%] object-contain ${j ? '' : 'brightness-0'}`} />
+                <img loading="lazy" decoding="async" src={glyphOnWhite} alt="" className={`h-[46%] w-[46%] object-contain ${j ? '' : 'brightness-0'}`} />
               </div>
               <div
                 className="flex aspect-[395/148] items-center justify-center bg-white"
                 style={{ flex: '395 1 0%' }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={wordmarkOnWhite} alt="" className="h-auto max-h-[58%] w-[70%] object-contain" />
+                <img loading="lazy" decoding="async" src={wordmarkOnWhite} alt="" className="h-auto max-h-[58%] w-[70%] object-contain" />
               </div>
             </div>
           </div>
@@ -176,7 +176,7 @@ export function BrandShowcase({ theme }: { theme: 'journalytic' | 'baserate' }) 
                 src="/baserate/branding/letter-card.webp"
                 alt="Baserate annual letter UI"
                 className="h-full w-full object-cover"
-                loading="lazy"
+                loading="lazy" decoding="async"
               />
             </div>
             <div
@@ -188,7 +188,7 @@ export function BrandShowcase({ theme }: { theme: 'journalytic' | 'baserate' }) 
                 src="/baserate/branding/r4-homepage.webp"
                 alt="Baserate marketing homepage"
                 className="h-full w-full object-cover"
-                loading="lazy"
+                loading="lazy" decoding="async"
               />
             </div>
           </div>

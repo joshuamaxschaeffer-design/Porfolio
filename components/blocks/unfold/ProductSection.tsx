@@ -36,7 +36,7 @@ export function ProductSection() {
               <figure key={cell.src} className="mb-8 break-inside-avoid">
                 <div className="overflow-hidden rounded-[20px] shadow-[0_14px_38px_rgba(28,26,23,0.22)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={cell.src} alt={cell.alt} className="block h-auto w-full" />
+                  <img loading="lazy" decoding="async" src={cell.src} alt={cell.alt} className="block h-auto w-full" />
                 </div>
                 <figcaption className="mt-3 text-[14px] leading-snug text-[var(--br-muted)]">
                   {cell.caption}
