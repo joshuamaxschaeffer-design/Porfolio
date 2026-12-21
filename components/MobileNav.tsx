@@ -75,7 +75,7 @@ export function MobileNav({ workItems, brand }: { workItems: WorkPill[]; brand: 
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="grid h-9 w-9 place-items-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-fill)] text-[var(--nav-fg)] backdrop-blur-[10px]"
+        className="relative grid h-9 w-9 place-items-center rounded-full border after:absolute after:-inset-1 after:content-[''] border-[var(--glass-border)] bg-[var(--glass-fill)] text-[var(--nav-fg)] backdrop-blur-[10px]"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
