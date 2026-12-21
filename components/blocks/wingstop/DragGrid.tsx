@@ -2,7 +2,7 @@
 
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 
 /**
  * DragGrid — a draggable, arrow-controlled horizontal mosaic, carrying the same

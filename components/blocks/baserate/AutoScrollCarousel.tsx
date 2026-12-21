@@ -2,7 +2,7 @@
 
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { useNearImages } from '@/components/media/useNearImages'
+import { useNearImages } from '@/components/lazy/useNearImages'
 
 export interface CarouselRow {
   centerLabel: string

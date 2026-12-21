@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 import { uiux as defaults } from './data'
 import { WsUxFlow } from './WsUxFlow'
 

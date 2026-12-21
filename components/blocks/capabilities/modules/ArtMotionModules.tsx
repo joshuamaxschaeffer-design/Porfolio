@@ -1,7 +1,7 @@
 'use client'
 'use client'
 
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 import { Reveal } from '../../../animation/Reveal'
 import { AnchorHeader, ModuleCaption } from './primitives'
 

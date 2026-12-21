@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { flavorPages as defaults } from './data'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 
 /** Tilt of the receding page fan (Samsung ProductPagesStage model). */
 const FAN_TRANSFORM = 'rotateX(9deg) rotateY(-26deg) rotateZ(7deg)'
