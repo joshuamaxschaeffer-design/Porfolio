@@ -1,6 +1,6 @@
 /**
- * Real pixel sizes of images and clips that sit in the page flow at `width: 100%` with an
- * automatic height. Spreading `imgSize(src)` onto an <img> lets the browser hold
+ * Real pixel sizes of images and clips that sit in the page flow with an automatic height
+ * (or width). Spreading `imgSize(src)` onto an <img> lets the browser hold
  * the right amount of space before the file arrives, so the page doesn't jump
  * while someone scrolls. A file that isn't listed simply gets no size.
  */
@@ -144,6 +144,9 @@ const SIZES: Record<string, Record<string, [number, number]>> = {
     'top-fries.webp': [600, 519],
     'top-sauce.webp': [358, 452],
     'top-wings.webp': [700, 591],
+  },
+  '/wingstop/hero2': {
+    'device-home.webp': [900, 1535],
   },
   '/wingstop/location': {
     'loc-1.webp': [750, 10134],

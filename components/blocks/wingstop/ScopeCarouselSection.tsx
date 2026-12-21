@@ -377,7 +377,7 @@ function ModuleVisual({ m, green }: { m: Mod; green: boolean }) {
       return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={mm.device as string}
+          src={mm.device as string} {...imgSize(mm.device as string)}
           alt={m.title}
           loading="lazy" decoding="async"
           className="h-full max-h-[360px] w-auto object-contain drop-shadow-[0_18px_40px_rgba(0,0,0,0.5)]"

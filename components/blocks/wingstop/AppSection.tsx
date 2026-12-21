@@ -69,7 +69,7 @@ export function AppSection() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={src}
-              src={src}
+              src={src} {...imgSize(src)}
               alt=""
               loading="lazy" decoding="async"
               className="h-[460px] w-auto shrink-0 rounded-[20px] border border-white/15 object-contain [box-shadow:0_24px_50px_rgba(0,0,0,0.5)]"
