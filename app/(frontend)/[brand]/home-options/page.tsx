@@ -17,6 +17,7 @@ const THUMB: Record<string, string> = {
   a: '/home-directions/option-a.jpg',
   b: '/home-directions/option-b.jpg',
   c: '/home-directions/option-c.jpg',
+  pick: '/home-directions/option-pick.jpg',
 }
 
 export default function HomeOptions() {
@@ -30,7 +31,7 @@ export default function HomeOptions() {
         <p className="mt-4 max-w-[40rem] text-[17px] text-[#585b6b]">
           All three lead with Unfold, share one muted reel, and keep the same work order: Unfold, Baserate, Panda Express, Wingstop, Capabilities. Open each and scroll. Hover the work.
         </p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {OPTIONS.map((o) => (
             <Link key={o.key} href={`/home-options/${o.key}`} className="group block">
               <div className="aspect-[4/5] overflow-hidden rounded-[16px] border border-[#dcdce1] bg-[#f8f8fb]">
@@ -38,7 +39,7 @@ export default function HomeOptions() {
                 <img src={THUMB[o.key]} alt={`Option ${o.key.toUpperCase()} preview`} className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
               </div>
               <p className="mt-4 text-[22px] text-[#070e2c]" style={{ fontFamily: 'var(--font-heading)', fontWeight: 500 }}>
-                {o.key.toUpperCase()} · {o.name}
+                {o.key === 'pick' ? '★' : o.key.toUpperCase()} · {o.name}
               </p>
               <p className="mt-1 text-[15px] text-[#585b6b]">{o.note}</p>
             </Link>

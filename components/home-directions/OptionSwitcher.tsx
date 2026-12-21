@@ -4,10 +4,11 @@ export const OPTIONS = [
   { key: 'a', name: 'Evolve', note: 'Today’s page, alive. Reel and Unfold added, lowest risk to ship.' },
   { key: 'b', name: 'Index', note: 'Editorial and type-led. Cursor-reactive headline and a hover-preview work index.' },
   { key: 'c', name: 'Canvas', note: 'Dark product bento. Every tile moves. Boldest change.' },
+  { key: 'pick', name: 'Your pick', note: 'B’s look with your tagline, today’s sections kept, Unfold second.' },
 ] as const
 
 /** Floating pill to flip between the three directions while reviewing. Preview routes only. */
-export function OptionSwitcher({ current }: { current: 'a' | 'b' | 'c' }) {
+export function OptionSwitcher({ current }: { current: (typeof OPTIONS)[number]['key'] }) {
   return (
     <nav
       aria-label="Home page options"
@@ -21,7 +22,7 @@ export function OptionSwitcher({ current }: { current: 'a' | 'b' | 'c' }) {
           aria-current={current === o.key ? 'page' : undefined}
           className={`rounded-full px-4 py-2.5 font-medium transition-colors ${current === o.key ? 'bg-white text-[#070e2c]' : 'hover:bg-white/10'}`}
         >
-          {o.key.toUpperCase()}<span className="hidden md:inline"> · {o.name}</span>
+          {o.key === 'pick' ? '★' : o.key.toUpperCase()}<span className="hidden md:inline"> · {o.name}</span>
         </Link>
       ))}
     </nav>

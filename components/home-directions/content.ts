@@ -25,6 +25,11 @@ export const positioning = {
   disciplines: ['Strategy', 'Branding', 'UX', 'UI', 'Build', 'Launch'],
 }
 
+/** Joshua's pick, Dec 21 2026. Tagline in his words. */
+export const pick = {
+  headline: ['The whole product,', 'from branding', 'to implementation.'],
+}
+
 export const reel = {
   mp4: '/home-directions/reel.mp4',
   webm: '/home-directions/reel.webm',
