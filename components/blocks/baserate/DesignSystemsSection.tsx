@@ -1,7 +1,5 @@
 import { designSystems as defaults } from './data'
-import { ScalabilityTimeline } from './ScalabilityTimeline'
-import { HandoffSection } from './handoff/HandoffSection'
-import { AIPrototypingPanel } from './AIPrototypingPanel'
+import { AIPrototypingPanel, HandoffSection, ScalabilityTimeline } from './baserateChunks'
 
 interface DesignSystemsProps {
   heading?: string

@@ -66,7 +66,7 @@ export function OverviewSection(props: OverviewProps) {
 
         <p className="br-data mt-3 flex items-center gap-2 text-sm text-[var(--br-muted)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/baserate/icons/calendar-icon.svg" alt="" aria-hidden className="h-4 w-4" />
+          <img src="/baserate/icons/calendar-icon.svg" alt="" aria-hidden className="h-4 w-4 opacity-60 invert" />
           {dateRange}
         </p>
 

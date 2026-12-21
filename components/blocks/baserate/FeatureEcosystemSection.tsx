@@ -1,7 +1,7 @@
 import { featureSections as defaultSections, featureCarousels as defaultCarousels, type Feature } from './data'
-import { AutoScrollCarousel, type CarouselRow } from './AutoScrollCarousel'
+import type { CarouselRow } from './AutoScrollCarousel'
+import { AutoScrollCarousel, FeatureEcosystemIntro } from './baserateChunks'
 import { EdgeFadeBlur } from './EdgeFadeBlur'
-import { FeatureEcosystemIntro } from './FeatureEcosystemIntro'
 
 interface FeatureSection {
   number: number

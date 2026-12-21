@@ -253,7 +253,7 @@ function CrmAnimatedGrid() {
             >
               <div className="flex min-h-0 flex-1 items-center justify-center p-4">
                 <InViewVideo
-                  src={g.src}
+                  src={g.src} {...imgSize(g.src)}
                   aria-label={g.label}
                   className="max-h-full max-w-full rounded-lg object-contain"
                 />

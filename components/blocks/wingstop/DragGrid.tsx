@@ -3,6 +3,7 @@
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
 import { InViewVideo } from '@/components/lazy/InViewVideo'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * DragGrid — a draggable, arrow-controlled horizontal mosaic, carrying the same
@@ -55,7 +56,7 @@ export function DragGrid({
       >
         {it.src.endsWith('.mp4') ? (
           <InViewVideo
-            src={it.src}
+            src={it.src} {...imgSize(it.src)}
             aria-label={it.label}
             className={
               fit === 'contain'

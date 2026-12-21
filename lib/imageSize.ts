@@ -1,5 +1,5 @@
 /**
- * Real pixel sizes of images that sit in the page flow at `width: 100%` with an
+ * Real pixel sizes of images and clips that sit in the page flow at `width: 100%` with an
  * automatic height. Spreading `imgSize(src)` onto an <img> lets the browser hold
  * the right amount of space before the file arrives, so the page doesn't jump
  * while someone scrolls. A file that isn't listed simply gets no size.
@@ -105,6 +105,12 @@ const SIZES: Record<string, Record<string, [number, number]>> = {
     'crm-bignight.webp': [700, 3302],
     'crm-freedelivery.webp': [700, 4965],
     'crm-welcome.webp': [700, 6263],
+  },
+  '/wingstop/crmgif': {
+    'explosion.mp4': [1200, 1000],
+    'face-emoji.mp4': [1200, 214],
+    'flavor-combos.mp4': [1200, 400],
+    'zoom.mp4': [1200, 200],
   },
   '/wingstop/darkmode': {
     'dm-1.webp': [750, 3494],

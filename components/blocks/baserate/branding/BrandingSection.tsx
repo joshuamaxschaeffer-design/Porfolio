@@ -1,6 +1,4 @@
-import { BrandingHero } from './BrandingHero'
-import { BrandShowcase } from './BrandShowcase'
-import { B2BExploration } from './B2BExploration'
+import { B2BExploration, BrandingHero, BrandShowcase } from '../baserateChunks'
 // Marketing Content (the brand/MCP video on black) hidden for now — re-enable
 // with the render below.
 // import { MarketingContent } from './MarketingContent'

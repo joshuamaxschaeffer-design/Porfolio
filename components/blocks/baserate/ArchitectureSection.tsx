@@ -1,5 +1,6 @@
 import { architecture as defaults } from './data'
-import { ExplorationStack, type ExplorationItem } from './ExplorationStack'
+import type { ExplorationItem } from './ExplorationStack'
+import { ExplorationStack } from './baserateChunks'
 import { imgSize } from '@/lib/imageSize'
 
 interface ArchitectureProps {

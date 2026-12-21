@@ -1,6 +1,6 @@
 import { productSystem as defaults } from './data'
 import { BaserateBadge, BaserateWordmark, JournalyticBadge, JournalyticWordmark } from './BaserateLogo'
-import { ProductDeviceStage } from './ProductDeviceStage'
+import { ProductDeviceStage } from './baserateChunks'
 
 interface ProductSystemProps {
   heading?: string
