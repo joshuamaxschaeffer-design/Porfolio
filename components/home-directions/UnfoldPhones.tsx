@@ -3,7 +3,7 @@ import { neilNote, reader, wordStudy } from './unfoldAppContent'
 
 /**
  * Two live Unfold screens, rebuilt in HTML from the app's design system
- * (theme.ts colors, Archivo Black / DM Sans / Crimson Text / Noto Sans Hebrew)
+ * (theme.ts colors, Archivo Black / DM Sans / Crimson Text / Noto Serif for Greek)
  * and filled with the app's real content. Rendered as DOM, so they stay sharp
  * at any pixel density and weigh a few KB instead of a screenshot.
  *
@@ -95,7 +95,7 @@ function TabBar({ active }: { active: 0 | 1 | 2 }) {
   )
 }
 
-/** Reader, Matthew 1, light theme. Verse 2 is tapped and Neil's note rises. */
+/** Reader, light theme, scrolled partway into the chapter. The note verse is tapped and Neil's note rises. */
 export function ReaderScreen() {
   return (
     <div className="absolute inset-0" style={{ background: C.cream, color: C.text, '--sb': '#fff' } as CSSProperties}>
@@ -107,7 +107,7 @@ export function ReaderScreen() {
         <div className="absolute left-[14px] right-[14px] top-[58px] flex items-center justify-between text-white">
           <div className="flex items-center gap-2 rounded-full bg-black/35 px-3 py-[7px] text-[14px] backdrop-blur">
             <span className="h-[14px] w-[14px] rounded-full border-2 border-[#7ed3ae]" />
-            Explore <span className="h-[14px] w-px bg-white/40" /> Matthew 1
+            Explore <span className="h-[14px] w-px bg-white/40" /> {reader.book} {reader.chapter.replace('Chapter ', '')}
           </div>
           <div className="flex gap-2">
             <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-black/35"><Icon d={I.search} size={17} /></span>
@@ -123,21 +123,32 @@ export function ReaderScreen() {
       {/* chapter body, drifts up slowly like a read */}
       <div className="absolute inset-x-0 bottom-0 top-[240px] overflow-hidden">
       <div className="uf-read px-[20px] pt-[22px]">
-        <p className="text-[30px] leading-none" style={display}>{reader.chapter}</p>
-        <p className="mt-[18px] text-[13px] uppercase tracking-[0.06em]" style={{ color: C.text2 }}>{reader.heading}</p>
-        <p className="mt-[12px] text-[18px] leading-[31px]">
+        {reader.verses[0].n === 1 && (
+          <>
+            <p className="text-[30px] leading-none" style={display}>{reader.chapter}</p>
+            <p className="mt-[18px] text-[13px] uppercase tracking-[0.06em]" style={{ color: C.text2 }}>{reader.heading}</p>
+          </>
+        )}
+        <p className={`${reader.verses[0].n === 1 ? 'mt-[12px] ' : ''}text-[18px] leading-[31px]`}>
           {reader.verses.map((v) => (
             <span key={v.n} className={v.n === reader.noteVerse ? 'uf-verse rounded-[3px]' : undefined}>
+              {v.n === reader.noteVerse && (
+                // tap ripple, anchored to the start of the note verse
+                <span aria-hidden className="relative inline-block h-0 w-0 align-top">
+                  <span className="uf-tap absolute left-[18px] top-[-6px] h-[44px] w-[44px] rounded-full" style={{ background: 'rgba(219,74,43,0.35)' }} />
+                </span>
+              )}
               <sup className="mr-[3px] text-[10px]" style={{ color: C.text2 }}>{v.n}</sup>
               {v.text}{' '}
             </span>
           ))}
         </p>
       </div>
+      {/* scrolled mid-chapter: earlier verses fade out under the header */}
+      {reader.verses[0].n !== 1 && (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[22px]" style={{ background: `linear-gradient(${C.cream}, rgba(255,246,232,0))` }} />
+      )}
       </div>
-
-      {/* tap ripple on verse 2 */}
-      <span aria-hidden className="uf-tap absolute left-[150px] top-[386px] z-20 h-[44px] w-[44px] rounded-full" style={{ background: 'rgba(219,74,43,0.35)' }} />
 
       {/* Neil's note sheet */}
       <div className="uf-sheet absolute inset-x-0 bottom-0 z-40 h-[610px] rounded-t-[30px] px-[18px] pt-[12px] shadow-[0_-20px_50px_rgba(58,52,46,0.25)]" style={{ background: '#fffaf2' }}>
@@ -153,11 +164,13 @@ export function ReaderScreen() {
           <Icon d={I.note} size={16} /> {neilNote.label}
         </div>
         <div className="mt-[6px] flex items-center justify-between">
-          <p className="text-[19px] font-bold" style={{ color: C.primary }}>{neilNote.title}</p>
-          <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[8px]" style={{ background: C.linen, color: C.text2 }}><Icon d={I.share} size={15} /></span>
+          <p className="min-w-0 flex-1 pr-[10px] text-[19px] font-bold leading-[24px]" style={{ color: C.primary }}>{neilNote.title}</p>
+          <span className="flex h-[30px] shrink-0 w-[30px] items-center justify-center rounded-[8px]" style={{ background: C.linen, color: C.text2 }}><Icon d={I.share} size={15} /></span>
         </div>
         <p className="mt-[4px] text-[13px]" style={{ color: C.text2 }}>{neilNote.ref}</p>
-        <p className="mt-[12px] text-[15.5px] leading-[25px]" style={{ color: C.text }}>{neilNote.body}</p>
+        {neilNote.body.map((para, i) => (
+          <p key={i} className={`${i ? 'mt-[10px]' : 'mt-[12px]'} text-[15.5px] leading-[25px]`} style={{ color: C.text }}>{para}</p>
+        ))}
       </div>
 
       <TabBar active={1} />
@@ -178,9 +191,9 @@ export function WordStudyScreen() {
         </div>
       </div>
       <div className="px-[16px] pt-[26px]">
-        <p dir="rtl" className="inline-block text-[84px] leading-[1.1]" style={{ fontFamily: 'var(--uf-hebrew)' }}>{wordStudy.lemma}</p>
-        <p className="mt-[8px] text-[32px] leading-none" style={{ fontFamily: 'var(--uf-serif)' }}>{wordStudy.translit}</p>
-        <p className="mt-[10px] text-[13px]" style={{ color: C.dText2 }}>Hebrew · {wordStudy.gloss}</p>
+        <p lang="grc" className="inline-block text-[84px] leading-[1.15]" style={{ fontFamily: 'var(--uf-greek)' }}>{wordStudy.lemma}</p>
+        <p className="mt-[6px] text-[32px] leading-none" style={{ fontFamily: 'var(--uf-serif)' }}>{wordStudy.translit}</p>
+        <p className="mt-[10px] text-[13px] leading-[17px]" style={{ color: C.dText2 }}>Pronunciation: {wordStudy.pronounce}<br />Occurs {wordStudy.freq} times</p>
       </div>
       <div className="mt-[22px] border-y px-[16px] py-[20px]" style={{ background: C.dSec, borderColor: '#3d3a36' }}>
         <p className="text-[19px] font-bold">{wordStudy.hook}</p>

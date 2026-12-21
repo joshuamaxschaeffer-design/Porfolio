@@ -62,7 +62,7 @@ export function WeightType({
   return (
     <h1 ref={root} aria-label={lines.join(' ')} className={className}>
       {lines.map((line, li) => (
-        <span key={li} aria-hidden className="block overflow-hidden pb-[0.08em]">
+        <span key={li} aria-hidden className="-mb-[0.14em] block overflow-hidden pb-[0.22em]">
           <span className="hd-rise block" style={{ animationDelay: `${120 + li * 120}ms` }}>
             {line.split(' ').map((word, wi, words) => (
               <span key={wi} className="inline-block whitespace-nowrap">
