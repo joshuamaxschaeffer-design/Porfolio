@@ -67,7 +67,7 @@ export function ComponentLibrariesSection({
       <div data-anim="complib-sheet" className="-mr-6 mt-9 md:mr-0 md:mt-12" style={{ overflowX: 'clip' }}>
         <div className="w-[190vw] overflow-hidden rounded-l-2xl border border-[var(--br-line)] bg-white shadow-[0_18px_44px_-30px_rgba(7,14,44,0.35)] md:w-full md:rounded-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <img loading="lazy" decoding="async"
             src={`${P}/component-sheet.webp`}
             alt="Panda Express component library — colour palette, form fields, tags, icon set, product cards, and type scale"
             width={2400}
@@ -84,7 +84,7 @@ export function ComponentLibrariesSection({
       <div data-anim="complib-icons" className="mt-6 md:mt-8">
         <div className="overflow-hidden rounded-2xl border border-[var(--br-line)] bg-white shadow-[0_18px_44px_-30px_rgba(7,14,44,0.35)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <img loading="lazy" decoding="async"
             src={`${P}/icon-sheet.webp`}
             alt="Panda Express illustrative iconography — line-art food and ordering icons in Panda red"
             width={2400}

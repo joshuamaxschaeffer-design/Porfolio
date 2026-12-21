@@ -52,7 +52,7 @@ function Pill({ f }: { f: Feature }) {
   return (
     <li className={PILL_CLASS_M}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/baserate/icons/${f.icon}.svg`} alt="" aria-hidden className="h-3 w-3 shrink-0" />
+      <img loading="lazy" decoding="async" src={`/baserate/icons/${f.icon}.svg`} alt="" aria-hidden className="h-3 w-3 shrink-0" />
       {f.label}
     </li>
   )
@@ -106,7 +106,7 @@ function FeatureColumn({ section }: { section: FeatureSection }) {
         {section.features.map((f) => (
           <li key={f.label} className={PILL_CLASS}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/baserate/icons/${f.icon}.svg`} alt="" aria-hidden className="h-4 w-4 shrink-0" />
+            <img loading="lazy" decoding="async" src={`/baserate/icons/${f.icon}.svg`} alt="" aria-hidden className="h-4 w-4 shrink-0" />
             {f.label}
           </li>
         ))}

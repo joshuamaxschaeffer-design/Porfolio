@@ -54,7 +54,7 @@ function Tile({ tile, offset }: { tile: ParallaxTile; offset: boolean }) {
     >
       {tile.src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={tile.src} alt={tile.label ?? ''} className="h-full w-full object-cover" draggable={false} />
+        <img loading="lazy" decoding="async" src={tile.src} alt={tile.label ?? ''} className="h-full w-full object-cover" draggable={false} />
       ) : (
         <div
           className="flex h-full w-full items-end p-4"

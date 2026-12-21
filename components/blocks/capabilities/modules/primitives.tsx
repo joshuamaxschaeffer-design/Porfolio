@@ -128,14 +128,14 @@ export function BlueRail({
               alt={it.label}
               draggable={false}
               className="aspect-[9/19.5] w-full object-cover object-top"
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           </div>
           {/* iOS-style app icon — 2× larger, sits OUTSIDE the screen, bottom-left, overlapping */}
           {it.icon && (
             <span className="absolute bottom-0 left-0 flex h-[88px] w-[88px] items-center justify-center overflow-hidden rounded-[20px] border border-black/10 bg-white p-2.5 shadow-[0_8px_22px_rgba(0,0,0,0.25)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={it.icon} alt="" draggable={false} className="h-full w-full object-contain" />
+              <img loading="lazy" decoding="async" src={it.icon} alt="" draggable={false} className="h-full w-full object-contain" />
             </span>
           )}
           <figcaption
@@ -201,7 +201,7 @@ export function BlueFlowRow({
                     src={step.src}
                     alt={step.label}
                     className="aspect-[9/19.5] w-full rounded-[14px] border border-black/5 object-cover object-top shadow-[0_8px_24px_rgba(7,14,44,0.12)]"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 ) : (
                   <BluePlaceholder ratio="phone" dark={dark} />

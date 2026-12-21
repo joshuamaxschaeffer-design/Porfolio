@@ -123,7 +123,7 @@ function Card({
     >
       <motion.div className="relative overflow-hidden rounded-xl bg-white" style={{ boxShadow: '0 30px 70px -28px rgba(0,0,0,0.55)', filter: blurInner }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt ?? ''} draggable={false} className="block w-full select-none" />
+        <img loading="lazy" decoding="async" src={src} alt={alt ?? ''} draggable={false} className="block w-full select-none" />
         <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: darken, background: `rgb(${dissolve})` }} />
       </motion.div>
     </motion.div>

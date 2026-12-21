@@ -2,6 +2,7 @@
 
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { useNearImages } from '@/components/media/useNearImages'
 
 export interface CarouselRow {
   centerLabel: string
@@ -33,6 +34,7 @@ export function AutoScrollCarousel({
   const reduce = useReducedMotion()
   const x = useMotionValue(-startOffset)
   const trackRef = useRef<HTMLDivElement>(null)
+  useNearImages(trackRef)
   const halfRef = useRef(0)
   const dragging = useRef(false)
   const last = useRef<number | null>(null)
@@ -203,7 +205,7 @@ function ImageCard({ src }: { src: string }) {
   return (
     <div className="relative aspect-video w-[85vw] max-w-[617px] shrink-0 overflow-hidden rounded-[12px] border border-[var(--br-stroke)] bg-white lg:w-[617px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" draggable={false} className="pointer-events-none h-full w-full object-contain" />
+      <img loading="lazy" decoding="async" src={src} alt="" draggable={false} className="pointer-events-none h-full w-full object-contain" />
     </div>
   )
 }

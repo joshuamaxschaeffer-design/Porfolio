@@ -65,12 +65,14 @@ export function ProductDeviceStage({
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={desktopSrc} alt="Baserate product" className="h-full w-full object-cover object-left-top" />
+        <img loading="lazy" decoding="async" src={desktopSrc} alt="Baserate product" className="h-full w-full object-cover object-left-top" />
       </motion.div>
 
       {/* Phone 1 (left, upright) — drop-shadow hugs the device silhouette so it
           doesn't cast a box onto the other phone's screen. */}
       <motion.img
+        loading="lazy"
+        decoding="async"
         src={phone1Src}
         alt=""
         aria-hidden
@@ -87,6 +89,8 @@ export function ProductDeviceStage({
       />
       {/* Phone 2 (right, larger, lower) */}
       <motion.img
+        loading="lazy"
+        decoding="async"
         src={phone2Src}
         alt=""
         aria-hidden

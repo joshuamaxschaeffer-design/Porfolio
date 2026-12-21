@@ -44,7 +44,7 @@ export function DesignSystemsSection(props: DesignSystemsProps) {
           <div className="-mr-6 mt-10 md:mr-0 md:mt-12" style={{ overflowX: 'clip' }}>
             <div className="w-[200vw] overflow-hidden rounded-l-2xl bg-white shadow-[0_40px_90px_-40px_rgba(0,0,0,0.8)] md:w-full md:rounded-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={components.artifact} alt="Baserate component library" className="block w-full" />
+              <img loading="lazy" decoding="async" src={components.artifact} width={3840} height={2160} alt="Baserate component library" className="block h-auto w-full" />
             </div>
           </div>
         </div>

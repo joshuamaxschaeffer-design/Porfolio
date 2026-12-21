@@ -125,7 +125,7 @@ function ProductStage({
         <div className="relative">
           <div className="relative z-0 mx-auto w-[88%] overflow-hidden rounded-xl border border-[var(--br-line)] bg-white shadow-[0_18px_40px_-22px_rgba(0,0,0,0.3)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={baserate.screenshot} alt="Baserate product" className="w-full" />
+            <img loading="lazy" decoding="async" src={baserate.screenshot} width={1131} height={707} alt="Baserate product" className="h-auto w-full" />
           </div>
           <div className="relative z-10 -mt-10 flex flex-col items-center gap-3 rounded-[8px] border-2 border-[var(--br-gold)] bg-white px-6 pb-8 pt-12 text-center">
             {'badge' in baserate && baserate.badge && (
@@ -147,7 +147,7 @@ function ProductStage({
           <div className="relative z-0 mx-auto flex h-[210px] w-[60%] max-w-[260px] justify-center">
             {journalytic.phones.map((src, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <img loading="lazy" decoding="async"
                 key={i}
                 src={src}
                 alt=""

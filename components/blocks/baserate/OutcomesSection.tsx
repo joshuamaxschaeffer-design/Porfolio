@@ -125,7 +125,7 @@ export function OutcomesSection({ intro }: { intro?: string } = {}) {
               <figcaption className="mt-auto flex items-center gap-2 pt-2">
                 <span className="flex items-center rounded-[4px] border border-[var(--br-stroke)] bg-white p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/baserate/logos/clients/business-icon.svg" alt="" aria-hidden className="h-6 w-6" />
+                  <img loading="lazy" decoding="async" src="/baserate/logos/clients/business-icon.svg" alt="" aria-hidden className="h-6 w-6" />
                 </span>
                 <span className="text-[15px] leading-tight text-[var(--br-ink)] md:text-[18px]">
                   {t.role},
@@ -148,7 +148,7 @@ export function OutcomesSection({ intro }: { intro?: string } = {}) {
               className="flex items-center justify-center rounded-[8px] bg-[var(--br-bg-2)] px-6 py-8 md:px-8"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={logo.src}
                 alt={logo.alt}
                 className="h-auto max-h-[56px] w-full object-contain md:max-h-[72px]"

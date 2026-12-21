@@ -195,7 +195,7 @@ function FrameCard({ frame, index, gap, total, frontX, vpX }: { frame: Frame; in
         style={{ boxShadow: '0 30px 70px -28px rgba(0,0,0,0.7)', filter: blurInner }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={frame.image} alt="Baserate screen" draggable={false} className="block w-full select-none" />
+        <img loading="lazy" decoding="async" src={frame.image} alt="Baserate screen" draggable={false} className="block w-full select-none" />
         <motion.div className="pointer-events-none absolute inset-0 bg-[#131722]" style={{ opacity: darken }} />
       </motion.div>
     </motion.div>
