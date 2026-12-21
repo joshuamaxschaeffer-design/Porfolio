@@ -65,7 +65,7 @@ export function DirectionB() {
               Unfold. {unfold.lead}
             </h2>
           </Reveal>
-          <Link href={unfold.href} className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f5f2ed] px-5 py-2.5 text-sm font-semibold text-[#1c1a17] hover:bg-[#7ed3ae]">
+          <Link href={unfold.href} className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#f5f2ed] md:self-auto px-5 py-2.5 text-sm font-semibold text-[#1c1a17] hover:bg-[#7ed3ae]">
             Case Study <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>

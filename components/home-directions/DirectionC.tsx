@@ -35,9 +35,9 @@ export function DirectionC() {
       <HeroC />
 
       <section id="work" className="scroll-mt-20 pb-20 md:pb-28">
-        <div className="home-container grid auto-rows-[220px] grid-cols-1 gap-4 md:auto-rows-[260px] md:grid-cols-4">
+        <div className="home-container grid auto-rows-[260px] grid-cols-1 gap-4 md:auto-rows-[260px] md:grid-cols-4">
           {/* Unfold: the big tile */}
-          <GlowCard href={unfold.href} label="Unfold. Read the case study" className="bg-[#1c1a17] md:col-span-2 md:row-span-2" style={{ minHeight: 460 }}>
+          <GlowCard href={unfold.href} label="Unfold. Read the case study" className="row-span-2 bg-[#1c1a17] md:col-span-2">
             <LoopVideo mp4={unfold.bgVideo} className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1c1a17] via-[#1c1a17]/40 to-transparent" />
             <div className="absolute right-6 top-6 bottom-24 w-[42%] max-w-[230px] md:right-10">
@@ -83,7 +83,7 @@ export function DirectionC() {
           </div>
 
           {/* Panda */}
-          <GlowCard href={panda.href} label="Panda Express. Read the case study" className="bg-[#D02B2E] md:row-span-2" style={{ minHeight: 300 }}>
+          <GlowCard href={panda.href} label="Panda Express. Read the case study" className="bg-[#D02B2E] md:row-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={panda.image} alt="" loading="lazy" className="absolute left-1/2 top-6 w-[62%] -translate-x-1/2 rotate-[-4deg] rounded-[14px] shadow-2xl transition-transform duration-700 group-hover:rotate-0 group-hover:scale-105" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#D02B2E] from-25% via-[#D02B2E]/60 via-45% to-transparent" />
@@ -91,14 +91,14 @@ export function DirectionC() {
           </GlowCard>
 
           {/* Wingstop */}
-          <GlowCard href={wingstop.href} label="Wingstop. Read the case study" className="bg-[#0a6b3e] md:col-span-2 md:row-span-2" style={{ minHeight: 300 }}>
+          <GlowCard href={wingstop.href} label="Wingstop. Read the case study" className="bg-[#0a6b3e] md:col-span-2 md:row-span-2">
             <LoopVideo mp4={wingstop.video!} className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0"><TileLabel n="04" title="Wingstop" meta="App + Digital" /></div>
           </GlowCard>
 
           {/* Capabilities */}
-          <GlowCard href={capabilities.href} label="Capabilities. See the full range" className="bg-[#eceae6] md:row-span-2" style={{ minHeight: 300 }}>
+          <GlowCard href={capabilities.href} label="Capabilities. See the full range" className="bg-[#eceae6] md:row-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={capabilities.image} alt="" loading="lazy" className="absolute inset-x-0 top-20 mx-auto w-[88%] rounded-[12px] transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-x-0 top-6 text-[#070e2c]">
