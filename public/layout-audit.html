@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><meta name=robots content="noindex,nofollow"><title>Layout audit</title>
+<style>body{font:12px/1.4 monospace;margin:8px}iframe{border:1px solid #999;position:absolute;left:0;top:0;background:#fff}#out{position:absolute;top:1000px}</style>
+<pre id=out>starting</pre><script>
+const q=new URLSearchParams(location.search),out=document.getElementById('out')
+const paths=(q.get('p')||'/,/about,/contact,/work/baserate,/work/panda-express,/work/wingstop,/work/samsung,/work/capabilities').split(',')
+const widths=(q.get('w')||'320,360,375,390,414,430').split(',').map(Number),mode=q.get('m')||'overflow',H=+(q.get('h')||800)
+const lines=[],log=s=>{lines.push(s);out.textContent=lines.join('\n')},wait=ms=>new Promise(r=>setTimeout(r,ms))
+const name=e=>{let s=e.tagName.toLowerCase();const c=(e.getAttribute('class')||'').slice(0,70);const t=(e.textContent||'').trim().slice(0,24);return s+(e.id?'#'+e.id:'')+(c?' ['+c+']':'')+(e.getAttribute('src')?' '+e.getAttribute('src').slice(-40):'')+(t?' "'+t+'"':'')}
+const sec=e=>{const s=e.closest('section[id],section[aria-label],section');return s?(s.id||s.getAttribute('aria-label')||'section'):''}
+async function load(path,w,off){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.width=w;f.height=H;f.style.width=w+'px';f.src=path+(path.includes('?')?'&':'?')+'a='+Math.random().toString(36).slice(2);document.body.append(f)
+ await new Promise(r=>{f.onload=r;setTimeout(r,20000)});const W=f.contentWindow,D=f.contentDocument;await wait(300)
+ return{f,W,D}}
+async function scroll(W,D,step){const m=D.documentElement.scrollHeight;for(let y=0;y<m;y+=step){W.scrollTo({top:y,behavior:'instant'});await wait(35)}}
+async function run(){for(const p of paths){if(mode==='overflow'){for(const w of widths){const{f,W,D}=await load(p,w)
+  const as=[D.documentElement.clientWidth,D.body.scrollWidth]
+  const st=D.createElement('style');st.textContent='html,body,main{overflow-x:visible!important}';D.head.append(st)
+  const bad=new Map();const scan=()=>{const cw=D.documentElement.clientWidth;for(const e of D.body.querySelectorAll('*')){const r=e.getBoundingClientRect();if(r.width<1||r.height<1||r.right<=cw+1)continue
+    let a=e.parentElement,clip=false;for(;a&&a!==D.body;a=a.parentElement){const s=W.getComputedStyle(a);if(a.tagName!=='MAIN'&&s.overflowX!=='visible'){const q=a.getBoundingClientRect();if(q.right<=cw+1){clip=true;break}}}
+    if(clip||W.getComputedStyle(e).position==='fixed'&&0)continue
+    if(e.parentElement&&bad.has(e.parentElement))continue
+    const o=Math.round(r.right-cw);if(!bad.has(e)||bad.get(e)<o)bad.set(e,o)}}
+  scan();const m=D.documentElement.scrollHeight;let mx=D.documentElement.scrollWidth;for(let y=0;y<m;y+=500){W.scrollTo({top:y,behavior:'instant'});await wait(40);if(y%1000===0){scan();mx=Math.max(mx,D.documentElement.scrollWidth)}}
+  log(`${mx>as[0]?'WIDE':'ok  '} ${p} @${w} shipped body ${as[1]} | with clipping off page is ${mx} (+${mx-as[0]}) h${m}`)
+  ;[...bad].sort((a,b)=>b[1]-a[1]).slice(0,6).forEach(([e,o])=>log(`      +${o}px in ${sec(e)}: ${name(e)}`));f.remove()}}
+ else{for(const w of widths){const{f,W,D}=await load(p,w);let lcp=0,el='',cls=0
+  try{new W.PerformanceObserver(l=>l.getEntries().forEach(e=>{lcp=e.startTime;el=e.element?name(e.element):e.url||''})).observe({type:'largest-contentful-paint',buffered:true});new W.PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)cls+=e.value})).observe({type:'layout-shift',buffered:true})}catch{}
+  await wait(3500);const sum=()=>{const o={};let n=0,t=0;for(const r of W.performance.getEntriesByType('resource')){const b=r.encodedBodySize||0,u=new URL(r.name);const k=/\.(mp4|webm)/.test(u.pathname)?'video':r.initiatorType==='img'||/\.(webp|png|gif|jpe?g|svg|avif)|_next\/image/.test(u.pathname)?'image':/\.js/.test(u.pathname)?'js':/woff/.test(u.pathname)?'font':/\.css/.test(u.pathname)?'css':'other';o[k]=(o[k]||0)+b;n++;t+=b}return{n,kb:Math.round(t/1024),parts:Object.entries(o).map(([k,v])=>k+' '+Math.round(v/1024)).join(', ')}}
+  const a=sum(),L=lcp,E=el;await scroll(W,D,600);await wait(1200);const b=sum();const broken=[...D.images].filter(i=>i.complete&&!i.naturalWidth&&i.getAttribute('src')).map(i=>i.getAttribute('src'));const vids=[];for(const v of D.querySelectorAll('video')){const r0=v.getBoundingClientRect();if(!r0.width||W.getComputedStyle(v).display==='none'||v.offsetParent===null){vids.push('hidden:'+(v.currentSrc?'LOADED':'not loaded'));continue}v.scrollIntoView({block:'center',inline:'center',behavior:'instant'});await wait(1500);vids.push((v.currentSrc||v.getAttribute('src')||'nosrc').split('/').pop()+':'+(v.paused?'PAUSED':'plays')+' rs'+v.readyState+(v.controls?' controls':''))}
+  const imgs=[...D.images].filter(i=>{const r=i.getBoundingClientRect();return i.complete&&r.width>4&&i.naturalWidth>r.width*3.2&&!/svg/.test(i.currentSrc)}).map(i=>i.currentSrc.split('/').pop().slice(0,30)+' '+i.naturalWidth+'>'+Math.round(i.getBoundingClientRect().width));
+  const lazy=[...D.images].filter(i=>!i.complete).length
+  const tap=[...D.querySelectorAll('a,button,select,input')].filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&r.height<32&&W.getComputedStyle(e).display!=='inline'}).map(e=>Math.round(e.getBoundingClientRect().height)+':'+(e.textContent.trim().slice(0,18)||e.getAttribute('aria-label')||e.tagName))
+  log(`${p} @${w} LCP ${Math.round(L)}ms <${E.slice(0,90)}> CLS ${cls.toFixed(3)} | at load ${a.n} files ${a.kb}KB (${a.parts}) | after scroll ${b.n} files ${b.kb}KB (${b.parts}) | broken ${broken.length} ${broken.slice(0,5)} | unloaded ${lazy} | videos ${vids.join(', ')} | oversized ${imgs.length}: ${imgs.slice(0,8).join('; ')} | small taps ${tap.length}: ${tap.slice(0,6).join('; ')}`);f.remove()}}}
+ log('DONE')}
+run().catch(e=>log('ERR '+e.stack))
+</script>
