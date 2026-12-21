@@ -122,7 +122,7 @@ export const work: WorkItem[] = [
 export const unfold = {
   kicker: 'Flagship · Live on the App Store',
   title: 'Unfold',
-  mark: '/unfold/brand/unfold-mark.png',
+  mark: '/unfold/brand/unfold-mark-168.webp',
   bgVideo: '/unfold/onboarding/dunes.mp4',
   paper: '/unfold/texture/paper-charcoal.webp',
   lead: 'A Bible reading app, redesigned and shipped end to end by one designer directing a fleet of AI agents.',
