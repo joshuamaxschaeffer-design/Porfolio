@@ -323,3 +323,21 @@ html[data-home-hero][data-home-name-shown] [data-nav-wordmark] {
   -webkit-mask-image: radial-gradient(60% 60% at 50% 42%, transparent 0%, transparent 24%, black 60%);
   mask-image: radial-gradient(60% 60% at 50% 42%, transparent 0%, transparent 24%, black 60%);
 }
+
+/* ── Home directions (Dec 2026 preview routes) ───────────────────────────── */
+@keyframes hd-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes hd-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hd-rise { animation: hd-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hd-fade { animation: hd-fade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hd-rise, .hd-fade { animation: none; }
+}
+@keyframes hd-grid-drift { to { background-position: 64px 64px; } }
+.hd-grid { animation: hd-grid-drift 12s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hd-grid { animation: none; } }
