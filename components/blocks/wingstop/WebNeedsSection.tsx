@@ -2,6 +2,7 @@
 
 import { webNeeds as defaults } from './data'
 import { DragCarousel } from '../shared/DragCarousel'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * SECTION 8 — ADDITIONAL WEB NEEDS. White field. The supporting pages on the
@@ -40,7 +41,7 @@ function PageCard({ src, label }: { src: string; label: string }) {
       <div className="overflow-hidden rounded-2xl border border-[var(--br-line)] bg-white [box-shadow:0_24px_55px_-18px_rgba(0,0,0,0.35)]">
         <div className="aspect-[16/26] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={label} loading="lazy" draggable={false} className="block w-full object-cover object-top" />
+          <img src={src} {...imgSize(src)} alt={label} loading="lazy" draggable={false} className="block w-full object-cover object-top" />
         </div>
       </div>
     </figure>

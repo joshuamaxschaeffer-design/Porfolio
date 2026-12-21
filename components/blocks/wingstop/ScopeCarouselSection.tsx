@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNearImages } from '@/components/lazy/useNearImages'
 import { scope as defaults } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * SECTION 1 — SCOPE. A large, horizontally draggable carousel of equal-height
@@ -399,7 +400,7 @@ function ModuleVisual({ m, green }: { m: Mod; green: boolean }) {
       <div className="w-full max-w-[460px] overflow-hidden rounded-xl [box-shadow:0_22px_48px_rgba(0,0,0,0.28)]">
         <div className="aspect-[16/11] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mm.desktop as string} alt={m.title} loading="lazy" decoding="async" className="block w-full object-cover object-top" />
+          <img src={mm.desktop as string} {...imgSize(mm.desktop as string)} alt={m.title} loading="lazy" decoding="async" className="block w-full object-cover object-top" />
         </div>
       </div>
     )
@@ -472,7 +473,7 @@ function ThumbStack({ srcs, green }: { srcs: string[]; green: boolean }) {
         >
           <div className="h-[340px] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s} alt="" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
+            <img src={s} {...imgSize(s)} alt="" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
           </div>
         </div>
       ))}
@@ -505,7 +506,7 @@ function WindowStack({ srcs }: { srcs: string[] }) {
           </div>
           <div className="aspect-[16/10] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s} alt="" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
+            <img src={s} {...imgSize(s)} alt="" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
           </div>
         </div>
       ))}

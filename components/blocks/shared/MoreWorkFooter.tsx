@@ -7,6 +7,7 @@ import { useNearImages } from '@/components/lazy/useNearImages'
 import { BrandingScene } from '../baserate/branding/BrandingScene'
 import { RewardsStage } from '../panda/PremiumRewardsSection'
 import { BaserateLogo } from '../baserate/BaserateLogo'
+import { imgSize } from '@/lib/imageSize'
 
 /* ───────────────────────────────────────────────────────────────────────────
  * MoreWorkFooter — the shared "More Work" footer that sits at the bottom of
@@ -238,7 +239,7 @@ function WingstopCard() {
             bg="#00a653"
             logo={
               // eslint-disable-next-line @next/next/no-img-element
-              <img loading="lazy" decoding="async" src="/home/wingstop/wingd-logo.webp" alt="Wingstop" className="w-[50%] object-contain" draggable={false} />
+              <img loading="lazy" decoding="async" src="/home/wingstop/wingd-logo.webp" {...imgSize('/home/wingstop/wingd-logo.webp')} alt="Wingstop" className="w-[50%] object-contain" draggable={false} />
             }
             title="App + Digital"
             pills={['Lead Design', 'Art Director', 'UX', 'UI']}

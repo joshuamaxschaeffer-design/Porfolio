@@ -1,4 +1,5 @@
 import { appStore as defaults } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * SECTION 10 — APP STORE RELEASE. Black field. The release with a download
@@ -50,7 +51,7 @@ export function AppStoreSection() {
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={defaults.mockup}
+            src={defaults.mockup} {...imgSize(defaults.mockup)}
             alt="Wingstop app on the App Store"
             loading="lazy"
             className="block w-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"

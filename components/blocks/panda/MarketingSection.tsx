@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue as MV } from 'motion/react'
 import { marketing as defaults } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * THE BRAND ONLINE — marketing-site workstream, on a near-BLACK ground so it
@@ -173,7 +174,7 @@ function AngledScreen({ page, reduce, index }: { page: DeckPage; reduce: boolean
           }
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async" src={page.src} alt={`${page.label} — pandaexpress.com`} draggable={false} className="block w-full select-none" />
+          <img loading="lazy" decoding="async" src={page.src} {...imgSize(page.src)} alt={`${page.label} — pandaexpress.com`} draggable={false} className="block w-full select-none" />
         </div>
       </div>
       <style>{`
@@ -323,7 +324,7 @@ function WireframeCard({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={page.src}
+          src={page.src} {...imgSize(page.src)}
           alt={`${page.label} page design`}
           draggable={false}
           loading="lazy" decoding="async"

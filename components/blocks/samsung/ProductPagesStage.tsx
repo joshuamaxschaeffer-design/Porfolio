@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { webPages } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 const W = '/samsung/work'
 
@@ -182,7 +183,7 @@ function ParallaxPage({
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${W}/${file}`} alt={alt} loading="lazy" draggable={false} className="block w-full" />
+      <img src={`${W}/${file}`} {...imgSize(`${W}/${file}`)} alt={alt} loading="lazy" draggable={false} className="block w-full" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"

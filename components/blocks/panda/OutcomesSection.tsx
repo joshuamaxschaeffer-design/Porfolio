@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { outcomes as defaults, type PandaStat } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * Outcomes — fully built closing section. Count-up stat grid mirrors the
@@ -255,7 +256,7 @@ function PlatformStack({
             style={{ borderRadius: '22.37%', padding: '11%' }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={appIcon} alt="Panda Express app icon" loading="lazy" className="block w-full" />
+            <img src={appIcon} {...imgSize(appIcon)} alt="Panda Express app icon" loading="lazy" className="block w-full" />
           </div>
         </div>
       </div>

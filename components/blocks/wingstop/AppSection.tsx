@@ -2,6 +2,7 @@
 
 import { app as defaults } from './data'
 import { DragCarousel } from '../shared/DragCarousel'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * SECTION 2 — WINGSTOP APP. Solid Wingstop-GREEN field. A feature carousel
@@ -192,7 +193,7 @@ function DesktopCard() {
             style={{ left: `${i * 12}%`, top: `${i * 14}%`, width: '78%', zIndex: 2 - i }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s} alt={defaults.desktop.title} loading="lazy" decoding="async" className="block w-full object-cover object-top" />
+            <img src={s} {...imgSize(s)} alt={defaults.desktop.title} loading="lazy" decoding="async" className="block w-full object-cover object-top" />
           </div>
         ))}
       </div>

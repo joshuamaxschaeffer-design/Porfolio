@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { imgSize } from '@/lib/imageSize'
 
 const W = '/samsung/work'
 
@@ -65,7 +66,7 @@ export function StoreLocatorPopout() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`${W}/store-locator-full.webp`}
+                src={`${W}/store-locator-full.webp`} {...imgSize(`${W}/store-locator-full.webp`)}
                 alt="Samsung Galaxy S6 store page with the find-a-store locator"
                 loading="lazy"
                 draggable={false}
@@ -88,7 +89,7 @@ export function StoreLocatorPopout() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`${W}/store-locator-module.webp`}
+                src={`${W}/store-locator-module.webp`} {...imgSize(`${W}/store-locator-module.webp`)}
                 alt="S7 find-a-store locator panel"
                 loading="lazy"
                 draggable={false}

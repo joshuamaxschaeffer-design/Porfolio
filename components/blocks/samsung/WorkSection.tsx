@@ -2,6 +2,7 @@ import { work as defaults, inStore } from './data'
 import { SocialCarousel } from './SocialCarousel'
 import { ProductPagesStage } from './ProductPagesStage'
 import { StoreLocatorPopout } from './StoreLocatorPopout'
+import { imgSize } from '@/lib/imageSize'
 
 const W = '/samsung/work'
 
@@ -118,7 +119,7 @@ function TableWithScreens() {
               style={{ boxShadow: '0 50px 90px -28px rgba(0,0,0,0.7)' }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${W}/${s.file}`} alt={s.alt} loading="lazy" decoding="async" className="block w-full" />
+              <img src={`${W}/${s.file}`} {...imgSize(`${W}/${s.file}`)} alt={s.alt} loading="lazy" decoding="async" className="block w-full" />
             </figure>
           ))}
         </div>

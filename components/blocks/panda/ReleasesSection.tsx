@@ -11,6 +11,7 @@ import {
 } from 'motion/react'
 import { releases as defaults } from './data'
 import { RewardsRadial } from './RewardsRadial'
+import { imgSize } from '@/lib/imageSize'
 
 const P = '/panda/pivot'
 
@@ -94,7 +95,7 @@ function MvpCard() {
       <div data-anim="mvp-screenshot" className="mt-7 w-full max-w-[460px] md:mt-8">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img loading="lazy" decoding="async"
-          src={`${P}/homepage-hero.webp`}
+          src={`${P}/homepage-hero.webp`} {...imgSize(`${P}/homepage-hero.webp`)}
           alt="Panda Express MVP homepage — We Wok For You menu"
           className="block w-full rounded-t-[10px] shadow-[0_-2px_20px_rgba(0,0,0,0.06)]"
         />

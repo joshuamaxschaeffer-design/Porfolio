@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { rewardsCapstone as d } from './data'
 import { Sparkles } from './Sparkles'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * REWARDS CAPSTONE — a celebratory close to the Rewards Program chapter:
@@ -105,7 +106,7 @@ function OptionD() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/panda/rewards/desktop-redemption.webp"
+            src="/panda/rewards/desktop-redemption.webp" {...imgSize('/panda/rewards/desktop-redemption.webp')}
             alt="Panda Rewards redemption on the desktop site — the reward catalog with points and menu rewards"
             loading="lazy"
             className="block w-full"

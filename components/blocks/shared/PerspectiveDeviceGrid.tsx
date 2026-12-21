@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * PerspectiveDeviceGrid
@@ -385,7 +386,7 @@ function ScreenCopy({ tile, accent, ariaHidden }: { tile: DeviceScreen; accent: 
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img loading="lazy" decoding="async"
-        src={tile.src}
+        src={tile.src} {...imgSize(tile.src)}
         alt={ariaHidden ? '' : tile.alt ?? ''}
         aria-hidden={ariaHidden}
         draggable={false}

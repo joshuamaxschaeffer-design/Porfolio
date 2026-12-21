@@ -1,5 +1,6 @@
 import { architecture as defaults } from './data'
 import { ExplorationStack, type ExplorationItem } from './ExplorationStack'
+import { imgSize } from '@/lib/imageSize'
 
 interface ArchitectureProps {
   heading?: string
@@ -59,7 +60,7 @@ export function ArchitectureSection(props: ArchitectureProps) {
           </div>
           <div className="order-1 overflow-hidden rounded-2xl border border-[var(--br-line)] bg-white lg:order-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={crystalization.image} alt="Crystalization" className="w-full" />
+            <img loading="lazy" decoding="async" src={crystalization.image} {...imgSize(crystalization.image)} alt="Crystalization" className="w-full" />
           </div>
         </div>
       </div>

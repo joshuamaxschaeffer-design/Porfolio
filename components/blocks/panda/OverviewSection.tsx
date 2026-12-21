@@ -1,4 +1,5 @@
 import { overview as defaults } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 interface OverviewProps {
   dateRange?: string
@@ -100,7 +101,7 @@ export function OverviewSection(props: OverviewProps) {
           <div className="pointer-events-none relative hidden justify-center lg:absolute lg:inset-y-0 lg:right-[-5rem] lg:left-[calc(820px-2rem)] lg:flex lg:items-center lg:justify-end">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/panda/firecracker-shrimp.webp"
+              src="/panda/firecracker-shrimp.webp" {...imgSize('/panda/firecracker-shrimp.webp')}
               alt="Panda Express Firecracker Shrimp in a takeout box"
               className="w-[300px] max-w-none drop-shadow-2xl sm:w-[380px] lg:w-[min(46vw,760px)]"
             />

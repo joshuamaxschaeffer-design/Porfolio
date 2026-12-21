@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flavorPages as defaults } from './data'
 import { InViewVideo } from '@/components/lazy/InViewVideo'
+import { imgSize } from '@/lib/imageSize'
 
 /** Tilt of the receding page fan (Samsung ProductPagesStage model). */
 const FAN_TRANSFORM = 'rotateX(9deg) rotateY(-26deg) rotateZ(7deg)'
@@ -138,7 +139,7 @@ function FlavorPageFan({ pages, mobileOnly = false }: { pages: string[]; mobileO
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p} alt="Wingstop flavor landing page" loading="lazy" draggable={false} className="block w-full" />
+                <img src={p} {...imgSize(p)} alt="Wingstop flavor landing page" loading="lazy" draggable={false} className="block w-full" />
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0"
@@ -167,7 +168,7 @@ function FlavorPageFan({ pages, mobileOnly = false }: { pages: string[]; mobileO
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p} alt="Wingstop flavor landing page" loading="lazy" className="block w-full" />
+              <img src={p} {...imgSize(p)} alt="Wingstop flavor landing page" loading="lazy" className="block w-full" />
             </figure>
           ))}
         </div>

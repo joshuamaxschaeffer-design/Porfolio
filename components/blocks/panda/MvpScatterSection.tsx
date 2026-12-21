@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { releases as defaults } from './data'
+import { imgSize } from '@/lib/imageSize'
 
 const P = '/panda/mvp'
 
@@ -173,7 +174,7 @@ export function MvpScatterSection() {
                 <div style={{ filter: PHONE_SHADOW }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img loading="lazy" decoding="async"
-                    src={`${P}/${p.img}.webp`}
+                    src={`${P}/${p.img}.webp`} {...imgSize(`${P}/${p.img}.webp`)}
                     alt={p.alt}
                     aria-hidden={p.alt === '' ? true : undefined}
                     className="block w-full max-w-none"
@@ -193,7 +194,7 @@ export function MvpScatterSection() {
             style={{ left: `${pr.left}%`, top: `${pr.top}%`, width: `${pr.w}%` }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={`${P}/${pr.img}.webp`} alt="" aria-hidden className="block w-full max-w-none" />
+            <img loading="lazy" decoding="async" src={`${P}/${pr.img}.webp`} {...imgSize(`${P}/${pr.img}.webp`)} alt="" aria-hidden className="block w-full max-w-none" />
           </div>
         ))}
 
@@ -232,32 +233,32 @@ export function MvpScatterSection() {
           {/* corner props (subtle, behind phones) */}
           <div data-anim="mvp-prop-shrimp" className="pointer-events-none absolute -left-[12%] bottom-[2%] z-0 w-[42%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={`${P}/shrimp.webp`} alt="" aria-hidden className="block w-full max-w-none" />
+            <img loading="lazy" decoding="async" src={`${P}/shrimp.webp`} {...imgSize(`${P}/shrimp.webp`)} alt="" aria-hidden className="block w-full max-w-none" />
           </div>
           <div data-anim="mvp-prop-chopsticks" className="pointer-events-none absolute -right-[10%] -top-[6%] z-0 w-[34%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={`${P}/chopsticks.webp`} alt="" aria-hidden className="block w-full max-w-none" />
+            <img loading="lazy" decoding="async" src={`${P}/chopsticks.webp`} {...imgSize(`${P}/chopsticks.webp`)} alt="" aria-hidden className="block w-full max-w-none" />
           </div>
 
           {/* back phone */}
           <div data-anim="mvp-phone-3" className="absolute left-[50%] top-[44%] z-10 w-[46%]" style={{ transform: 'translate(-50%, -50%)' }}>
             <div style={{ filter: PHONE_SHADOW }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" src={`${P}/screen3.webp`} alt="Panda Express app — Build Your Own Plate" className="block w-full max-w-none" style={{ transform: `rotate(${TILT_DEG}deg)` }} />
+              <img loading="lazy" decoding="async" src={`${P}/screen3.webp`} {...imgSize(`${P}/screen3.webp`)} alt="Panda Express app — Build Your Own Plate" className="block w-full max-w-none" style={{ transform: `rotate(${TILT_DEG}deg)` }} />
             </div>
           </div>
           {/* mid phone */}
           <div data-anim="mvp-phone-2" className="absolute left-[68%] top-[58%] z-20 w-[46%]" style={{ transform: 'translate(-50%, -50%)' }}>
             <div style={{ filter: PHONE_SHADOW }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" src={`${P}/screen2.webp`} alt="Panda Express app — My Orders" className="block w-full max-w-none" style={{ transform: `rotate(${TILT_DEG}deg)` }} />
+              <img loading="lazy" decoding="async" src={`${P}/screen2.webp`} {...imgSize(`${P}/screen2.webp`)} alt="Panda Express app — My Orders" className="block w-full max-w-none" style={{ transform: `rotate(${TILT_DEG}deg)` }} />
             </div>
           </div>
           {/* front phone */}
           <div data-anim="mvp-phone-1" className="absolute left-[33%] top-[60%] z-20 w-[48%]" style={{ transform: 'translate(-50%, -50%)' }}>
             <div style={{ filter: PHONE_SHADOW }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" src={`${P}/screen1.webp`} alt="Panda Express app — reorder your recent order" className="block w-full max-w-none" style={{ transform: `rotate(${TILT_DEG}deg)` }} />
+              <img loading="lazy" decoding="async" src={`${P}/screen1.webp`} {...imgSize(`${P}/screen1.webp`)} alt="Panda Express app — reorder your recent order" className="block w-full max-w-none" style={{ transform: `rotate(${TILT_DEG}deg)` }} />
             </div>
           </div>
         </div>

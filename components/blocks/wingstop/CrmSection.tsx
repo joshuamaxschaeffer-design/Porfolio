@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react'
 import { crmSection as defaults } from './data'
 import { InViewVideo } from '@/components/lazy/InViewVideo'
 import { DragGrid } from './DragGrid'
+import { imgSize } from '@/lib/imageSize'
 
 /**
  * SECTION 3 — CRM. WHITE field.
@@ -144,7 +145,7 @@ function CrmEmailScatter() {
             style={{ left: `${f.left}%`, top: `${f.top}%`, width: `${f.w}%`, filter: FOOD_SHADOW }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={f.src} alt="" aria-hidden className="block w-full max-w-none" style={{ transform: `rotate(${f.rot}deg)` }} />
+            <img loading="lazy" decoding="async" src={f.src} {...imgSize(f.src)} alt="" aria-hidden className="block w-full max-w-none" style={{ transform: `rotate(${f.rot}deg)` }} />
           </div>
         ))}
         {/* emails */}
@@ -163,7 +164,7 @@ function CrmEmailScatter() {
                     style={{ aspectRatio: EMAIL_AR, transform: `rotate(${TILT_DEG}deg)`, transformOrigin: 'center center' }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={e.src} alt="Wingstop CRM campaign email" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
+                    <img src={e.src} {...imgSize(e.src)} alt="Wingstop CRM campaign email" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
                   </div>
                 </div>
               </motion.div>
@@ -200,7 +201,7 @@ function CrmEmailScatter() {
         <div className="relative -mt-6 aspect-[360/440] w-full overflow-hidden">
           <div className="pointer-events-none absolute -left-[8%] bottom-[2%] z-0 w-[38%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={defaults.scope.food[0]} alt="" aria-hidden className="block w-full max-w-none" />
+            <img loading="lazy" decoding="async" src={defaults.scope.food[0]} {...imgSize(defaults.scope.food[0])} alt="" aria-hidden className="block w-full max-w-none" />
           </div>
           {[
             { src: defaults.scope.emails[2], l: 50, t: 50, w: 50, z: 10 },
@@ -211,7 +212,7 @@ function CrmEmailScatter() {
               <div style={{ filter: EMAIL_SHADOW }}>
                 <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white" style={{ aspectRatio: EMAIL_AR, transform: `rotate(${TILT_DEG}deg)` }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.src} alt="Wingstop CRM campaign email" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
+                  <img src={e.src} {...imgSize(e.src)} alt="Wingstop CRM campaign email" loading="lazy" decoding="async" className="block w-full object-cover object-top" />
                 </div>
               </div>
             </div>
