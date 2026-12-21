@@ -51,6 +51,21 @@ body {
   overflow-x: clip;
 }
 
+/* The two rules above are not enough on iPhone and iPad. Safari hands html/body
+   overflow to the viewport, and a finger can still pan the viewport sideways
+   whenever anything hangs past the screen edge. `main` is an ordinary box, so
+   its clip really does cut the overflow, and position:sticky inside it keeps
+   working. Keep this rule even if html/body look like they already cover it. */
+main {
+  overflow-x: clip;
+}
+/* Safari 15 and older don't know `clip`. */
+@supports not (overflow-x: clip) {
+  main {
+    overflow-x: hidden;
+  }
+}
+
 .container {
   margin-inline: auto;
   width: 100%;

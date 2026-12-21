@@ -247,8 +247,10 @@ function FlowDetail({ flow, tab, setTab }: { flow: Flow; tab: string; setTab: (i
           const topPctC = Math.min(86, Math.max(10, (py(act.id) / VBH) * 100))
           // wider card for landscape (desktop) screens so the whole screen shows undistorted
           const wide = act.thumb && device === 'desktop'
+          // Next to its node, but never past the chart's edge (phones are too narrow for both).
+          const inside = (pct: number) => `max(0px, min(${pct}%, calc(100% - ${wide ? 340 : 252}px)))`
           return (
-            <div className={`pointer-events-none absolute z-[60] ${wide ? 'w-[300px] md:w-[340px]' : 'w-[228px] md:w-[252px]'}`} style={{ top: `${topPctC}%`, ...(onRight ? { right: `${100 - leftPctC + 2.4}%` } : { left: `${leftPctC + 2.4}%` }), transform: 'translateY(-50%)' }}>
+            <div className={`pointer-events-none absolute z-[60] max-w-full ${wide ? 'w-[300px] md:w-[340px]' : 'w-[228px] md:w-[252px]'}`} style={{ top: `${topPctC}%`, ...(onRight ? { right: inside(100 - leftPctC + 2.4) } : { left: inside(leftPctC + 2.4) }), transform: 'translateY(-50%)' }}>
               <div className="overflow-hidden rounded-[12px] border border-white/25 bg-[#7a1418]/95 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-sm">
                 {act.thumb && (
                   <div className={`flex items-center justify-center border-b border-white/15 bg-[#5e1015] p-3.5 ${wide ? 'h-[210px]' : 'h-[300px]'}`}>

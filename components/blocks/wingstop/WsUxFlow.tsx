@@ -218,9 +218,11 @@ function FlowDetail({ flow, tab, setTab }: { flow: WsFlow; tab: string; setTab: 
           const onRight = leftPctC > 52
           const topPctC = Math.min(86, Math.max(10, (py(act.id) / VBH) * 100))
           const wide = act.thumb && device === 'desktop'
+          // Next to its node, but never past the chart's edge (phones are too narrow for both).
+          const inside = (pct: number) => `max(0px, min(${pct}%, calc(100% - ${wide ? 340 : 236}px)))`
           const tn = tone(act.type)
           return (
-            <div className={`pointer-events-none absolute z-[60] ${wide ? 'w-[300px] md:w-[340px]' : 'w-[212px] md:w-[236px]'}`} style={{ top: `${topPctC}%`, ...(onRight ? { right: `${100 - leftPctC + 2.4}%` } : { left: `${leftPctC + 2.4}%` }), transform: 'translateY(-50%)' }}>
+            <div className={`pointer-events-none absolute z-[60] max-w-full ${wide ? 'w-[300px] md:w-[340px]' : 'w-[212px] md:w-[236px]'}`} style={{ top: `${topPctC}%`, ...(onRight ? { right: inside(100 - leftPctC + 2.4) } : { left: inside(leftPctC + 2.4) }), transform: 'translateY(-50%)' }}>
               <div className="overflow-hidden rounded-[12px] border border-[var(--br-line)] bg-white shadow-[0_16px_40px_rgba(7,14,44,0.18)]">
                 {act.thumb && (
                   <div className={`flex items-center justify-center border-b border-[var(--br-line)] bg-[#f6f6f8] p-3.5 ${wide ? 'h-[200px]' : 'h-[290px]'}`}>
