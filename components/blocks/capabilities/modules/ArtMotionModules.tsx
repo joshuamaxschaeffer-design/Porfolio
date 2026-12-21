@@ -1,14 +1,11 @@
 'use client'
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { InViewVideo } from '@/components/media/InViewVideo'
 import { Reveal } from '../../../animation/Reveal'
 import { AnchorHeader, ModuleCaption } from './primitives'
 
-/**
- * Autoplaying, muted, looping web video. Plays only while in view (robust with
- * smooth-scroll / many simultaneous videos); always shows its poster otherwise.
- */
+/** Muted looping web video: loads near the viewport, plays only in view. */
 function LoopVideo({
   src,
   poster,
@@ -20,38 +17,7 @@ function LoopVideo({
   className?: string
   label?: string
 }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return // honor reduced-motion: poster stays, no playback
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          v.play().catch(() => {})
-        } else {
-          v.pause()
-        }
-      },
-      { threshold: 0.2 },
-    )
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <video
-      ref={ref}
-      className={className}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label={label}
-    />
-  )
+  return <InViewVideo className={className} src={src} poster={poster} aria-label={label} threshold={0.2} />
 }
 
 /**

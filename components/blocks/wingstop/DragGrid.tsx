@@ -2,6 +2,7 @@
 
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
+import { InViewVideo } from '@/components/media/InViewVideo'
 
 /**
  * DragGrid — a draggable, arrow-controlled horizontal mosaic, carrying the same
@@ -52,18 +53,30 @@ export function DragGrid({
           tone === 'dark' ? 'border border-white/12 bg-white/[0.04]' : 'border border-[var(--br-line)] bg-[var(--br-bg-2)]'
         } [box-shadow:0_18px_40px_rgba(0,0,0,0.18)]`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={it.src}
-          alt={it.label ?? ''}
-          loading="lazy"
-          className={
-            fit === 'contain'
-              ? 'max-h-full max-w-full rounded-lg object-contain [box-shadow:0_8px_22px_rgba(0,0,0,0.12)]'
-              : 'h-full w-full object-cover'
-          }
-          draggable={false}
-        />
+        {it.src.endsWith('.mp4') ? (
+          <InViewVideo
+            src={it.src}
+            aria-label={it.label}
+            className={
+              fit === 'contain'
+                ? 'max-h-full max-w-full rounded-lg object-contain [box-shadow:0_8px_22px_rgba(0,0,0,0.12)]'
+                : 'h-full w-full object-cover'
+            }
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={it.src}
+            alt={it.label ?? ''}
+            loading="lazy"
+            className={
+              fit === 'contain'
+                ? 'max-h-full max-w-full rounded-lg object-contain [box-shadow:0_8px_22px_rgba(0,0,0,0.12)]'
+                : 'h-full w-full object-cover'
+            }
+            draggable={false}
+          />
+        )}
       </div>
       {it.label && (
         <figcaption
@@ -91,7 +104,7 @@ export function DragGrid({
       : 'border-[var(--br-line)] text-[var(--br-muted)] hover:border-[var(--br-muted-2)] hover:text-[var(--br-ink)]'
 
   return (
-    <div className="relative">
+    <div className="relative" data-near-root>
       {/* Full-bleed to the screen edge (break out of the container's side
           padding). Generous vertical padding so the tiles' drop shadows have
           room and aren't clipped top/bottom by the drag overflow-hidden. The

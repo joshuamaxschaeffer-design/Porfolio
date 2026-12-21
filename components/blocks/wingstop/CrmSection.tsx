@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { crmSection as defaults } from './data'
+import { InViewVideo } from '@/components/media/InViewVideo'
 import { DragGrid } from './DragGrid'
 
 /**
@@ -250,11 +251,9 @@ function CrmAnimatedGrid() {
               style={{ backgroundColor: g.bg, borderColor: isWhite ? '#e2e3e5' : 'rgba(255,255,255,0.10)' }}
             >
               <div className="flex min-h-0 flex-1 items-center justify-center p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <InViewVideo
                   src={g.src}
-                  alt={g.label}
-                  loading="eager"
+                  aria-label={g.label}
                   className="max-h-full max-w-full rounded-lg object-contain"
                 />
               </div>

@@ -239,10 +239,10 @@ export const crmSection = {
     title: 'Animated for the inbox',
     body: 'Animated modules, flavor reveals, emoji reactions, explosions, that made the emails pop in the inbox.',
     gifs: [
-      { src: '/wingstop/crmgif/flavor-combos.gif', label: 'Flavor combos', bg: '#000000' },
-      { src: '/wingstop/crmgif/face-emoji.gif', label: 'Emoji reactions', bg: '#ffffff' },
-      { src: '/wingstop/crmgif/explosion.gif', label: 'Flavor explosion', bg: '#000000' },
-      { src: '/wingstop/crmgif/zoom.gif', label: 'Delivery zoom', bg: '#ffffff' },
+      { src: '/wingstop/crmgif/flavor-combos.mp4', label: 'Flavor combos', bg: '#000000' },
+      { src: '/wingstop/crmgif/face-emoji.mp4', label: 'Emoji reactions', bg: '#ffffff' },
+      { src: '/wingstop/crmgif/explosion.mp4', label: 'Flavor explosion', bg: '#000000' },
+      { src: '/wingstop/crmgif/zoom.mp4', label: 'Delivery zoom', bg: '#ffffff' },
     ],
   },
 }
@@ -266,7 +266,7 @@ export const flavorPages = {
     title: 'Designed to be interactive',
     body: 'Added motion to show the explosion of flavor offered in every wing.',
     src: '/wingstop/video/flavor-lemon-pepper.mp4',
-    poster: '/wingstop/flavor/m-lemon-pepper.webp',
+    poster: '/wingstop/video/flavor-lemon-pepper-poster.webp',
   },
 }
 
@@ -415,7 +415,7 @@ export const uiux = {
       '/wingstop/usability/step-4-upgrade.webp',
     ],
     video: '/wingstop/video/ux-walkthrough.mp4',
-    poster: '/wingstop/usability/step-1-flavors.webp',
+    poster: '/wingstop/video/ux-walkthrough-poster.webp',
   },
 }
 

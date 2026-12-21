@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { flavorPages as defaults } from './data'
+import { InViewVideo } from '@/components/media/InViewVideo'
 
 /** Tilt of the receding page fan (Samsung ProductPagesStage model). */
 const FAN_TRANSFORM = 'rotateX(9deg) rotateY(-26deg) rotateZ(7deg)'
@@ -178,29 +179,6 @@ function FlavorPageFan({ pages, mobileOnly = false }: { pages: string[]; mobileO
 
 /** Muted, looping video that starts when scrolled into view (autoplay-safe). */
 function AutoplayVideo({ src, poster }: { src: string; poster?: string }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  const [inView, setInView] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setInView(true)
-            el.play().catch(() => {})
-          } else {
-            el.pause()
-          }
-        }
-      },
-      { threshold: 0.4 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
   return (
     // The flavor-page video is a LANDSCAPE desktop recording (1080x608), so it
     // lives in a browser-style frame, not a phone.
@@ -210,17 +188,7 @@ function AutoplayVideo({ src, poster }: { src: string; poster?: string }) {
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
       </div>
-      <video
-        ref={ref}
-        className="block aspect-[1080/608] w-full object-cover"
-        src={src}
-        poster={poster}
-        muted
-        loop
-        playsInline
-        preload={inView ? 'auto' : 'metadata'}
-        controls={false}
-      />
+      <InViewVideo className="block aspect-[1080/608] w-full object-cover" src={src} poster={poster} />
     </div>
   )
 }
