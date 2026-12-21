@@ -1,10 +1,12 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
 import { ScrollVar } from './ScrollVar'
 import { LoopVideo } from './LoopVideo'
 import { unfold } from './content'
+import { Phone, ReaderScreen, WordStudyScreen } from './UnfoldPhones'
+import { ufFontVars } from './unfoldFonts'
+import { scriptureCredit } from './unfoldAppContent'
 
 const PILLS = ['Strategy', 'UX', 'UI', 'Build', 'Launch']
 
@@ -19,13 +21,13 @@ const PILLS = ['Strategy', 'UX', 'UI', 'Build', 'Launch']
  */
 export function FlagshipUnfold() {
   const [cardHover, setCardHover] = useState(false)
-  const fan = unfold.screens.slice(0, 3)
   const open = 'clamp(0, (var(--p) - 0.12) * 2.6, 1)'
 
   return (
     <ScrollVar
       as="section"
-      className="relative isolate w-screen left-1/2 right-1/2 -mx-[50vw] overflow-hidden bg-[#1c1a17] text-[#f5f2ed]"
+      id="unfold"
+      className={`relative isolate scroll-mt-14 w-screen left-1/2 right-1/2 -mx-[50vw] overflow-hidden bg-[#1c1a17] text-[#f5f2ed] ${ufFontVars}`}
     >
       <LoopVideo
         mp4={unfold.bgVideo}
@@ -40,7 +42,7 @@ export function FlagshipUnfold() {
         }}
       />
 
-      <Link href={unfold.href} aria-label="Unfold. Read the case study" className="block cursor-default">
+      <a href={unfold.store} target="_blank" rel="noopener noreferrer" aria-label="Unfold on the App Store (opens in a new tab)" className="block cursor-default">
         <div className="home-container pt-6 pb-16 md:py-24">
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-16">
             {/* LABEL CARD, same format as the Baserate and Panda cards */}
@@ -76,47 +78,50 @@ export function FlagshipUnfold() {
                 </ul>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span className="group inline-flex items-center gap-2 rounded-full bg-[#f5f2ed] px-5 py-2.5 text-sm font-semibold text-[#1c1a17]">
-                    Case Study
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                    See it on the App Store
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">↗</span>
                   </span>
                   <span className="flex items-center gap-2 text-[13px] text-[#d9d3ca]">
                     <span className="h-2 w-2 rounded-full bg-[#7ed3ae]" />
-                    Live on the App Store
+                    Live now
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* DEVICE SCENE: three store screens fan open on scroll, wider on card hover */}
+            {/* DEVICE SCENE: two live app screens (reader + Neil's note, word
+                study), parallax on scroll, spread apart while the card is hovered */}
             <div
               aria-hidden
-              className="relative order-1 h-[400px] [--fan0:52px] [--fan:26px] md:h-[620px] md:[--fan0:46px] md:[--fan:110px] lg:order-2"
+              className="relative order-1 flex h-[470px] items-center justify-center [--s:0.44] md:h-[680px] md:[--s:0.72] lg:order-2"
               style={{ '--hov': cardHover ? 1 : 0 } as React.CSSProperties}
             >
-              {fan.map((s, i) => {
-                const side = i - 1
-                return (
-                  <div
-                    key={s.src}
-                    className="absolute left-1/2 top-1/2 w-[160px] md:w-[260px]"
-                    style={{
-                      zIndex: side === 0 ? 3 : 2,
-                      transform: `translate(-50%, -50%) translateX(calc(${side} * (var(--fan0) + var(--fan) * ${open} + 36px * var(--hov)))) translateY(calc(${side === 0 ? -1 : 1} * (56px - 56px * ${open}) + ${side === 0 ? -18 : 20}px - 10px * var(--hov))) rotate(calc(${side} * (8deg * ${open} + 4deg * var(--hov))))`,
-                      transition: 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)',
-                    }}
-                  >
-                    <div className="overflow-hidden rounded-[22px] shadow-[0_30px_70px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.src} alt="" loading="lazy" className="block h-auto w-full" />
-                    </div>
-                  </div>
-                )
-              })}
+              <div
+                className="absolute left-1/2 top-1/2"
+                style={{
+                  transform: `translate(calc(-50% + 58% + 36px * var(--hov)), calc(-50% - 24px - 60px * ${open})) rotate(calc(3deg + 3deg * var(--hov)))`,
+                  transition: 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)',
+                  zIndex: 1,
+                }}
+              >
+                <Phone><WordStudyScreen /></Phone>
+              </div>
+              <div
+                className="absolute left-1/2 top-1/2"
+                style={{
+                  transform: `translate(calc(-50% - 50% - 30px * var(--hov)), calc(-50% + 40px - 36px * ${open})) rotate(calc(-2deg - 2deg * var(--hov)))`,
+                  transition: 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)',
+                  zIndex: 2,
+                }}
+              >
+                <Phone><ReaderScreen /></Phone>
+              </div>
             </div>
           </div>
           <p className="mt-8 text-center text-[12px] text-[#8a847e] lg:text-left">{unfold.credit}</p>
+          <p className="mt-1 text-center text-[11px] text-[#6b655f] lg:text-left">{scriptureCredit}</p>
         </div>
-      </Link>
+      </a>
     </ScrollVar>
   )
 }

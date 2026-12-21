@@ -16,7 +16,9 @@ export function ScrollVar({
   className,
   style,
   as: Tag = 'div',
+  id,
 }: {
+  id?: string
   children: ReactNode
   className?: string
   style?: CSSProperties
@@ -55,6 +57,7 @@ export function ScrollVar({
   return (
     <Tag
       ref={ref as never}
+      id={id}
       className={className}
       style={{ '--p': 0.5, ...style } as CSSProperties}
     >

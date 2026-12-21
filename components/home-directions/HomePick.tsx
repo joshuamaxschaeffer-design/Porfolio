@@ -30,7 +30,7 @@ export function HomePick() {
               </p>
               <p className="mt-4 text-[17px] leading-relaxed text-[#242627]">{positioning.proof}</p>
               <Link
-                href="/work/unfold"
+                href="#unfold"
                 className="group mt-6 inline-flex items-center gap-2 border-b border-[#070e2c] pb-1 text-[15px] font-medium text-[#070e2c]"
               >
                 See Unfold

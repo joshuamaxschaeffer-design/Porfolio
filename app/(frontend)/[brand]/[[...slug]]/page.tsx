@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { asBrand, BRANDS } from '@/lib/brand'
 import { getPageBySlug, getAllPageSlugsForBrand } from '@/lib/queries'
 import { BlockRenderer } from '@/components/BlockRenderer'
+import { HomePick } from '@/components/home-directions/HomePick'
 
 interface DynamicPageProps {
   params: Promise<{ brand: string; slug?: string[] }>
@@ -33,6 +34,11 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
   const { brand: rawBrand, slug: slugParts } = await params
   const brand = asBrand(rawBrand)
   const slug = slugParts?.join('/') || 'home'
+
+  // Personal home (Dec 2026): code-built page Joshua picked. B's headline
+  // with his tagline, Unfold, then the existing home sections. The CMS home
+  // row still supplies the page title and SEO; its blocks are not rendered.
+  if (brand === 'personal' && slug === 'home') return <HomePick />
 
   const page = await getPageBySlug(slug, brand)
   if (!page) notFound()

@@ -341,3 +341,42 @@ html[data-home-hero][data-home-name-shown] [data-nav-wordmark] {
 @keyframes hd-grid-drift { to { background-position: 64px 64px; } }
 .hd-grid { animation: hd-grid-drift 12s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .hd-grid { animation: none; } }
+
+/* ── Unfold phone screens (home) ─────────────────────────────────────────── */
+/* One 10s loop: read, tap verse 2, Neil's note rises, holds, drops. */
+@keyframes uf-sheet {
+  0%, 30% { transform: translateY(105%); }
+  38%, 82% { transform: translateY(0); }
+  92%, 100% { transform: translateY(105%); }
+}
+@keyframes uf-verse {
+  0%, 24% { background: transparent; }
+  28%, 90% { background: rgba(219, 74, 43, 0.16); }
+  96%, 100% { background: transparent; }
+}
+@keyframes uf-tap {
+  0%, 24% { transform: scale(0.2); opacity: 0; }
+  27% { transform: scale(1); opacity: 1; }
+  33%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes uf-read {
+  0% { transform: translateY(0); }
+  24%, 100% { transform: translateY(-16px); }
+}
+@keyframes uf-occ {
+  0%, 18% { transform: translateX(0); }
+  25%, 43% { transform: translateX(-312px); }
+  50%, 68% { transform: translateX(-624px); }
+  75%, 93% { transform: translateX(-936px); }
+  100% { transform: translateX(-1248px); }
+}
+.uf-sheet { animation: uf-sheet 10s cubic-bezier(0.3, 0.8, 0.25, 1) infinite; }
+.uf-verse { animation: uf-verse 10s ease infinite; }
+.uf-tap { animation: uf-tap 10s ease-out infinite; }
+.uf-read { animation: uf-read 10s ease-in-out infinite; }
+.uf-occ { animation: uf-occ 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .uf-sheet, .uf-verse, .uf-tap, .uf-read, .uf-occ { animation: none; }
+  .uf-sheet { transform: translateY(0); }
+  .uf-tap { opacity: 0; }
+}
