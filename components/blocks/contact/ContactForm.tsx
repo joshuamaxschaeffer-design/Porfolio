@@ -247,7 +247,7 @@ export function ContactForm() {
 
 function inputCls(invalid: boolean): string {
   return (
-    'w-full rounded-[var(--br-tag-radius)] border bg-white px-3.5 py-3 text-[15px] text-[var(--br-body)] ' +
+    'w-full rounded-[var(--br-tag-radius)] border bg-white px-3.5 py-3 text-base text-[var(--br-body)] md:text-[15px] ' + // 16px on phones: iOS Safari zooms the page into anything smaller
     'placeholder:text-[var(--br-muted-2)] transition-colors outline-none ' +
     'focus:border-[var(--br-ink)] focus:ring-1 focus:ring-[var(--br-ink)] ' +
     (invalid ? 'border-[#d99a9a]' : 'border-[var(--br-stroke)]')

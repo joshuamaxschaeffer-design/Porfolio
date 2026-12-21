@@ -55,10 +55,11 @@ export function MarketingContent() {
               clicking/tapping the video itself toggles playback, and the
               bottom bar carries play/pause + mute. */}
 
-          {/* Bottom control bar — appears on hover or while playing */}
+          {/* Bottom control bar — appears on hover or while playing,
+              and always on touch screens, which have no hover */}
           <div
             className={`pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/60 to-transparent p-4 transition-opacity ${
-              playing ? 'opacity-100 group-hover:opacity-100' : 'opacity-0 group-hover:opacity-100'
+              playing ? 'opacity-100 group-hover:opacity-100' : 'opacity-0 focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100'
             }`}
           >
             <button
