@@ -29,10 +29,10 @@ const recursive = localFont({
   display: 'swap',
   variable: '--font-data',
   weight: '300 1000',
-  // Recursive is only used by the Baserate case study's ported product UI
-  // (Handoff code/comments). Don't preload it on every page — it loaded ~407KB
-  // on the home page for nothing. With preload:false it fetches on demand when
-  // those glyphs actually render (display:swap keeps text visible meanwhile).
+  // Labels and small data text use this, so most pages end up fetching it. The
+  // file carries only the weight axis (90 KB instead of 417): the site never
+  // sets MONO, CASL, slnt or CRSV. Not preloaded, so it can't hold up the first
+  // paint; display:swap keeps text visible meanwhile.
   preload: false,
 })
 const notoSans = Noto_Sans({
