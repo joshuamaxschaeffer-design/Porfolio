@@ -41,7 +41,7 @@ export function MarketingContent() {
             ref={ref}
             className="block w-full"
             playsInline
-            preload="metadata"
+            preload="none"
             poster="/baserate/branding/mcp-cover.jpg"
             onClick={toggle}
             onPlay={() => setPlaying(true)}
