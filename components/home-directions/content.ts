@@ -21,7 +21,7 @@ export const positioning = {
   headlineC: ['Brand.', 'Product.', 'The build.'],
   proof:
     '13 years of product and brand work for Panda Express, Wingstop, Samsung and Baserate. In 2026 I redesigned, built and shipped an iOS app end to end.',
-  now: 'Now: Unfold, an iOS Bible app I redesigned and built end to end',
+  now: 'Now live: Unfold, an iOS Bible app I redesigned and built end to end',
   disciplines: ['Strategy', 'Branding', 'UX', 'UI', 'Build', 'Launch'],
 }
 
@@ -115,7 +115,7 @@ export const work: WorkItem[] = [
 ]
 
 export const unfold = {
-  kicker: 'Flagship · 2026',
+  kicker: 'Flagship · Live on the App Store',
   title: 'Unfold',
   mark: '/unfold/brand/unfold-mark.png',
   bgVideo: '/unfold/onboarding/dunes.mp4',
@@ -136,6 +136,9 @@ export const unfold = {
     { src: '/unfold/store/iphone-05.webp', alt: 'Notes' },
   ],
   credit: 'Original app, logo and website by KC. Unfold is owned by Neil Broere.',
+  /** Checked Dec 21, 2026: live on the App Store, v1.1.0, seller Neil Broere. */
+  store: 'https://apps.apple.com/us/app/unfold-bible/id6771157680',
+  storeLabel: 'Live on the App Store',
   href: '/work/unfold',
 }
 
