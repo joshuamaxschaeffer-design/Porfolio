@@ -36,10 +36,11 @@ export function InStoreSection() {
       <div className="mx-auto mt-12 grid w-full max-w-[1500px] grid-cols-1 gap-16 px-6 pb-24 sm:grid-cols-2 sm:gap-10 md:mt-16 md:px-12 md:pb-[120px]">
         {defaults.boards.map((b) => (
           <figure key={b.src} className="relative">
-            {/* glowing-display halo (Wingstop red/white/green) */}
+            {/* glowing-display halo (Wingstop red/white/green). Its reach matches the
+                grid gutter (px-6) below md, so it stops at the screen edge. */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -inset-x-8 -inset-y-10 -z-0 rounded-[44px] blur-[55px] opacity-90"
+              className="pointer-events-none absolute -inset-x-6 -inset-y-10 md:-inset-x-8 -z-0 rounded-[44px] blur-[55px] opacity-90"
               style={{
                 background:
                   'radial-gradient(60% 50% at 30% 22%, rgba(209,40,46,0.55) 0%, rgba(209,40,46,0) 70%), radial-gradient(55% 45% at 72% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 68%), radial-gradient(70% 60% at 50% 88%, rgba(0,105,56,0.6) 0%, rgba(0,105,56,0) 72%)',
