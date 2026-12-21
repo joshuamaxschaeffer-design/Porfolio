@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 
 /**
  * AI PROTOTYPING — the closing panel of the Design Systems section.

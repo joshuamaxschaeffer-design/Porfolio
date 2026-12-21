@@ -3,7 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { crmSection as defaults } from './data'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 import { DragGrid } from './DragGrid'
 
 /**

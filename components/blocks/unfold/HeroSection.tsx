@@ -1,5 +1,5 @@
 import { hero } from './data'
-import { InViewVideo } from '@/components/media/InViewVideo'
+import { InViewVideo } from '@/components/lazy/InViewVideo'
 import { VisualPlaceholder } from './VisualPlaceholder'
 
 const DARK_VARS = {
