@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNearImages } from '@/components/media/useNearImages'
 import { challenge as defaults, type ChallengeCard } from './data'
 import { EdgeFadeBlur } from './EdgeFadeBlur'
 
@@ -29,6 +30,7 @@ export function ChallengeSection(props: ChallengeProps) {
   const cards = props.cards ?? defaults.cards
 
   const trackRef = useRef<HTMLDivElement>(null)
+  useNearImages(trackRef)
   const [active, setActive] = useState(0)
   const [canLeft, setCanLeft] = useState(false)
   const [canRight, setCanRight] = useState(true)
@@ -342,7 +344,7 @@ function ChallengeCardView({
         {card.mobileImage ? (
           <picture>
             <source media="(min-width: 1024px)" srcSet={card.image} />
-            <img
+            <img loading="lazy" decoding="async"
               src={card.mobileImage}
               alt={`Problem ${card.problem}`}
               draggable={false}
@@ -350,7 +352,7 @@ function ChallengeCardView({
             />
           </picture>
         ) : (
-          <img
+          <img loading="lazy" decoding="async"
             src={card.image}
             alt={`Problem ${card.problem}`}
             draggable={false}

@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic'
 import { HeroBlock } from './blocks/HeroBlock'
 import { TextSectionBlock } from './blocks/TextSectionBlock'
 import { ImageBlock } from './blocks/ImageBlock'
@@ -13,16 +14,20 @@ import { CTABlock } from './blocks/CTABlock'
 import { MotionImageBlockRenderer } from './blocks/MotionImageBlockRenderer'
 import { LottieBlockRenderer } from './blocks/LottieBlockRenderer'
 import { MarqueeLogosBlockRenderer } from './blocks/MarqueeLogosBlockRenderer'
-import { BaserateCaseStudyBlock } from './blocks/BaserateCaseStudyBlock'
-import { PandaCaseStudyBlock } from './blocks/PandaCaseStudyBlock'
-import { WingstopCaseStudyBlock } from './blocks/WingstopCaseStudyBlock'
-import { SamsungCaseStudyBlock } from './blocks/SamsungCaseStudyBlock'
-import { CapabilitiesPageBlock } from './blocks/CapabilitiesPageBlock'
 import { HomeFlagshipBaserateBlock } from './blocks/HomeFlagshipBaserateBlock'
 import { HomeFlagshipPandaBlock } from './blocks/HomeFlagshipPandaBlock'
 import { HomeSecondaryRowBlock } from './blocks/HomeSecondaryRowBlock'
 import { HomeHeroBlock } from './blocks/HomeHeroBlock'
 import { HomeAboutCtaBlock } from './blocks/HomeAboutCtaBlock'
+
+// Each case study is a page's worth of code. Loading them on demand keeps one
+// study's scripts out of the others' (and out of the home page's) downloads.
+// They still render on the server, so the HTML arrives complete.
+const BaserateCaseStudyBlock = dynamic(() => import('./blocks/BaserateCaseStudyBlock').then((m) => m.BaserateCaseStudyBlock))
+const PandaCaseStudyBlock = dynamic(() => import('./blocks/PandaCaseStudyBlock').then((m) => m.PandaCaseStudyBlock))
+const WingstopCaseStudyBlock = dynamic(() => import('./blocks/WingstopCaseStudyBlock').then((m) => m.WingstopCaseStudyBlock))
+const SamsungCaseStudyBlock = dynamic(() => import('./blocks/SamsungCaseStudyBlock').then((m) => m.SamsungCaseStudyBlock))
+const CapabilitiesPageBlock = dynamic(() => import('./blocks/CapabilitiesPageBlock').then((m) => m.CapabilitiesPageBlock))
 
 const blockComponents: Record<string, React.ComponentType<any>> = {
   hero: HeroBlock,

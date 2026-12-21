@@ -48,7 +48,7 @@ export function ImageCompareSlider({
   const renderLayer = (layer: string | ReactNode, alt: string) =>
     typeof layer === 'string' ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={layer} alt={alt} draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" />
+      <img loading="lazy" decoding="async" src={layer} alt={alt} draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" />
     ) : (
       <div className="absolute inset-0 h-full w-full">{layer}</div>
     )

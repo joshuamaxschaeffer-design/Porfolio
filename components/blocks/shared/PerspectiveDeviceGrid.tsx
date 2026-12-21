@@ -384,7 +384,7 @@ function ScreenCopy({ tile, accent, ariaHidden }: { tile: DeviceScreen; accent: 
   if (tile.src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img
+      <img loading="lazy" decoding="async"
         src={tile.src}
         alt={ariaHidden ? '' : tile.alt ?? ''}
         aria-hidden={ariaHidden}

@@ -53,7 +53,7 @@ export function BrandingSection() {
               className="flex aspect-square items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] p-2"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="h-10 w-10 object-contain" />
+              <img loading="lazy" decoding="async" src={src} alt="" className="h-10 w-10 object-contain" />
             </li>
           ))}
         </ul>
@@ -78,7 +78,7 @@ function Chip({ chip }: { chip: { slug: string; name: string; color: string } })
         <img
           src={src}
           alt={`${chip.name} flavour chip`}
-          loading="eager"
+          loading="lazy"
           decoding="async"
           draggable={false}
           className="h-[88%] w-[88%] object-contain"
