@@ -108,7 +108,7 @@ function OverviewSection() {
           </div>
 
           {/* The two live screens, overlapping, like the home page scene. */}
-          <div className="relative mx-auto flex h-[400px] w-full max-w-[520px] items-center justify-center [--s:0.42] sm:h-[480px] sm:[--s:0.5] lg:h-[640px] lg:[--s:0.66]">
+          <div aria-hidden className="relative mx-auto flex h-[400px] w-full max-w-[520px] items-center justify-center [--s:0.42] sm:h-[480px] sm:[--s:0.5] lg:h-[640px] lg:[--s:0.66]">
             <div className="absolute left-1/2 top-1/2 -translate-y-[54%] translate-x-[-14%] rotate-[5deg] opacity-95">
               <Phone><WordStudyScreen /></Phone>
             </div>

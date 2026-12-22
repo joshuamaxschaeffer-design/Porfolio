@@ -131,7 +131,7 @@ function CardFrame({
 function UnfoldCard() {
   return (
     <CardFrame href="/work/unfold" bg="#1c1a17" border="#3d3a36">
-      <div className={`pointer-events-none absolute inset-x-0 top-0 h-[62%] overflow-hidden ${ufFontVars}`}>
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-[62%] overflow-hidden ${ufFontVars}`}>
         <div className="absolute inset-0 origin-center transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.06] [--s:0.36]">
           <div className="absolute left-[54%] top-[12%] rotate-[6deg]">
             <Phone><WordStudyScreen /></Phone>
