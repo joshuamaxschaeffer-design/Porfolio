@@ -20,8 +20,8 @@ export const positioning = {
   /** Direction C: short, three beats. */
   headlineC: ['Brand.', 'Product.', 'The build.'],
   proof:
-    '13 years of product and brand work for Panda Express, Wingstop, Samsung and Baserate. In 2026 I redesigned, built and shipped an iOS app end to end.',
-  now: 'Now live: Unfold, an iOS Bible app I redesigned and built end to end',
+    '13 years of product and brand work for Panda Express, Wingstop, Samsung and Baserate. In 2026 I designed an iOS app, directed Claude to build it, and took it to the App Store.',
+  now: 'Now live: Unfold, an iOS Bible app I designed and built with Claude',
   disciplines: ['Strategy', 'Branding', 'UX', 'UI', 'Build', 'Launch'],
 }
 
@@ -58,11 +58,11 @@ export const work: WorkItem[] = [
   {
     n: '01',
     title: 'Unfold',
-    line: 'A Bible reading app, redesigned and shipped end to end by one designer directing a fleet of AI agents.',
-    role: 'Product design and build',
+    line: 'A Bible reading app, designed by one designer and built with Claude.',
+    role: 'Product design, built with Claude',
     years: '2026',
     href: '/work/unfold',
-    tags: ['Product Strategy', 'UX + UI', 'Full Build', 'App Store Launch'],
+    tags: ['Product Strategy', 'UX + UI', 'Built with Claude', 'App Store Launch'],
     accent: '#1c1a17',
     onAccent: '#f5f2ed',
     image: '/unfold/store/iphone-03.webp',
@@ -125,10 +125,10 @@ export const unfold = {
   mark: '/unfold/brand/unfold-mark-168.webp',
   bgVideo: '/unfold/onboarding/dunes.mp4',
   paper: '/unfold/texture/paper-charcoal.webp',
-  lead: 'A Bible reading app, redesigned and shipped end to end by one designer directing a fleet of AI agents.',
-  scope: ['Product Strategy', 'UX + UI', 'Content Systems', 'Full Build', 'App Store Launch'],
+  lead: 'A Bible reading app, designed by one designer and built with Claude.',
+  scope: ['Product Strategy', 'UX + UI', 'Content Systems', 'Built with Claude', 'App Store Launch'],
   stats: [
-    { value: 100, suffix: '+', label: 'screens designed and built' },
+    { value: 100, suffix: '+', label: 'screens designed' },
     { value: 14024, suffix: '', label: 'original word studies' },
     { value: 10, suffix: '', label: 'subscription products' },
   ],
@@ -140,7 +140,7 @@ export const unfold = {
     { src: '/unfold/store/iphone-04.webp', alt: 'Commentary in the reader' },
     { src: '/unfold/store/iphone-05.webp', alt: 'Notes' },
   ],
-  credit: 'Unfold is owned by Neil Broere.',
+  credit: 'Designed and directed by Joshua, built with Claude. Unfold is owned by Neil Broere.',
   /** Checked Dec 21, 2026: live on the App Store, v1.1.0, seller Neil Broere. */
   store: 'https://apps.apple.com/us/app/unfold-bible/id6771157680',
   storeLabel: 'Live on the App Store',

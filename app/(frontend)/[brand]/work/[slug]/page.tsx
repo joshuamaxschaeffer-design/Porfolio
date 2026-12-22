@@ -8,7 +8,7 @@ import { UnfoldCaseStudy } from '@/components/blocks/unfold/UnfoldCaseStudy'
 
 /** Unfold is built in code (no CMS row), so it can ship without touching the
  *  shared CMS database. It lives on the personal brand only. */
-const UNFOLD = { slug: 'unfold', title: 'Unfold', client: 'Unfold', description: 'A Bible reading app for Neil Broere, redesigned, built and shipped end to end by Joshua Schaeffer. Word studies, book guides and Neil’s notes, live on the App Store.' }
+const UNFOLD = { slug: 'unfold', title: 'Unfold', client: 'Unfold', description: 'A Bible reading app for Neil Broere, designed and directed by Joshua Schaeffer and built with Claude. Word studies, book guides and Neil’s notes, live on the App Store.' }
 
 interface CaseStudyPageProps {
   params: Promise<{ brand: string; slug: string }>

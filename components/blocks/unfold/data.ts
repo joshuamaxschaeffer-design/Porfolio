@@ -14,9 +14,10 @@ export const STORE_URL = 'https://apps.apple.com/us/app/unfold-bible/id677115768
 
 export const overview = {
   dateRange: 'April to August 2026',
-  lead: 'A Bible reading app for Neil Broere, redesigned, built and shipped by one designer. I designed every screen, wrote the code behind them, built the system that wrote its study library, and took it through the App Store launch.',
-  role: 'Product Designer + Developer',
-  scope: ['Product Strategy', 'UX', 'UI', 'Content System', 'Front + Back End', 'App Store Launch'],
+  lead: 'A Bible reading app for Neil Broere. I designed every screen, made the product decisions and directed Claude through the build, designed the system that wrote its study library, and took it through the App Store launch.',
+  role: 'Product Designer',
+  credit: 'Designed and directed by Joshua, built with Claude.',
+  scope: ['Product Strategy', 'UX', 'UI', 'Content System', 'Directing the Build', 'App Store Launch'],
 }
 
 export const readers = {
@@ -121,11 +122,11 @@ export const shipped = {
   eyebrow: 'How it shipped',
   heading: 'From decision to a real phone in minutes',
   intro:
-    'Most portfolio work stops at the handoff. This shipped. I designed in working code, put each build on a real phone over the air, and took it through Apple’s review myself.',
+    'Most portfolio work stops at the handoff. This shipped. I made each decision on screens that ran, had Claude build it, put every build on a real phone over the air, and took it through Apple’s review myself.',
   steps: [
     { n: '01', title: 'Discovery', body: 'A written brief before any pixels.' },
     { n: '02', title: 'Working prototype', body: 'Decisions made on screens that run.' },
-    { n: '03', title: 'Build on a branch', body: 'Front end and back end, same day.' },
+    { n: '03', title: 'Built with Claude', body: 'I set the direction and review the work. Claude writes the code, same day.' },
     { n: '04', title: 'On a real phone', body: 'Each build over the air in minutes.' },
     { n: '05', title: 'TestFlight, then the store', body: 'Nine feedback rounds with Neil.' },
   ],
@@ -148,7 +149,8 @@ export const outcomes = {
     { value: 66, label: 'Book guides', note: 'One for every book of the Bible.' },
   ],
   credits: [
-    { who: 'Joshua Schaeffer', did: 'Redesigned and rebuilt the app: UX, UI, front end, back end, the study library system and the App Store launch.' },
+    { who: 'Joshua Schaeffer', did: 'Designed the product and directed the build: the product decisions, UX, UI, the study library system and the App Store launch.' },
+    { who: 'Claude', did: 'Built the app under Joshua’s direction, and wrote the study library through the system he designed.' },
     { who: 'Neil Broere', did: 'Owns Unfold. The vision, the notes and the voice are his.' },
   ],
 }

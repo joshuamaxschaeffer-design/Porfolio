@@ -100,7 +100,8 @@ function OverviewSection() {
                 ))}
               </ul>
             </div>
-            <p className="mt-9 flex items-center gap-2 text-[15px] text-white/80 md:text-[17px]"><span className="h-2 w-2 rounded-full bg-[#7ed3ae]" />Live now</p>
+            <p className="mt-9 text-lg text-white md:text-[22px]">{overview.credit}</p>
+            <p className="mt-4 flex items-center gap-2 text-[15px] text-white/80 md:text-[17px]"><span className="h-2 w-2 rounded-full bg-[#7ed3ae]" />Live now</p>
           </div>
 
           {/* The two live screens, overlapping, like the home page scene. */}
@@ -386,7 +387,7 @@ function OutcomesSection() {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2">
+        <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-3">
           {outcomes.credits.map((c, i) => (
             <Reveal key={c.who} delay={i * 90}>
               <div className="h-full rounded-[var(--br-card-radius)] border border-white/15 bg-white/[0.04] p-6 md:p-7">

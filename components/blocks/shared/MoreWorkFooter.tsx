@@ -149,7 +149,7 @@ function UnfoldCard() {
           <img loading="lazy" decoding="async" src="/unfold/brand/unfold-mark-168.webp" alt="Unfold" className="h-[clamp(48px,15cqw,84px)] w-[clamp(48px,15cqw,84px)] rounded-[22%] shadow-lg" draggable={false} />
         }
         title="Unfold"
-        pills={['Strategy', 'UX', 'UI', 'Build', 'Launch']}
+        pills={['Strategy', 'UX', 'UI', 'Built with Claude', 'Launch']}
       />
     </CardFrame>
   )

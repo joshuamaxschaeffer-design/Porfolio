@@ -9,7 +9,7 @@ import { Phone, ReaderScreen, WordStudyScreen } from './UnfoldPhones'
 import { ufFontVars } from './unfoldFonts'
 import { scriptureCredit } from './unfoldAppContent'
 
-const PILLS = ['Strategy', 'UX', 'UI', 'Build', 'Launch']
+const PILLS = ['Strategy', 'UX', 'UI', 'Built with Claude', 'Launch']
 
 /**
  * Home flagship for Unfold, built to sit beside the Baserate and Panda
@@ -43,7 +43,7 @@ export function FlagshipUnfold() {
         }}
       />
 
-      <Link href={unfold.href} aria-label="Unfold, designed and built, read the case study" className="block cursor-default">
+      <Link href={unfold.href} aria-label="Unfold, designed and directed by Joshua, built with Claude. Read the case study" className="block cursor-default">
         <div className="home-container pt-6 pb-16 md:py-24">
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-16">
             {/* LABEL CARD, same format as the Baserate and Panda cards */}
@@ -64,7 +64,7 @@ export function FlagshipUnfold() {
                   className="uppercase"
                   style={{ fontFamily: 'var(--font-heading)', fontWeight: 500, fontSize: 'clamp(20px, 2.2vw, 28px)' }}
                 >
-                  Designed + Built
+                  Designed + Directed
                 </p>
                 <ul className="flex flex-wrap gap-2.5">
                   {PILLS.map((p) => (
