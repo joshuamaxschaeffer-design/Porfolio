@@ -406,7 +406,7 @@ html[data-home-hero][data-home-name-shown] [data-nav-wordmark] {
 /* Unfold case study: book-guide drift, pipeline pulses, book photo marquee */
 @keyframes uf-browse {
   0%, 10% { transform: translateY(0); }
-  45%, 60% { transform: translateY(-260px); }
+  45%, 60% { transform: translateY(-170px); }
   92%, 100% { transform: translateY(0); }
 }
 @keyframes uf-flow {
