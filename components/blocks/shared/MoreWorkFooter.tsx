@@ -8,11 +8,13 @@ import { BrandingScene } from '../baserate/branding/BrandingScene'
 import { RewardsStage } from '../panda/PremiumRewardsSection'
 import { BaserateLogo } from '../baserate/BaserateLogo'
 import { imgSize } from '@/lib/imageSize'
+import { Phone, ReaderScreen, WordStudyScreen } from '@/components/home-directions/UnfoldPhones'
+import { ufFontVars } from '@/components/home-directions/unfoldFonts'
 
 /* ───────────────────────────────────────────────────────────────────────────
  * MoreWorkFooter — the shared "More Work" footer that sits at the bottom of
- * every case study (Figma 367-1188). It renders the SAME five project cards
- * across the board (Panda Express, Baserate, Wingstop, Samsung, Full
+ * every case study (Figma 367-1188). It renders the SAME six project cards
+ * across the board (Unfold, Panda Express, Baserate, Wingstop, Samsung, Full
  * Capabilities), filters out whichever case study the visitor is currently on,
  * and keeps the canonical order.
  *
@@ -33,7 +35,7 @@ const FH = 720 // figma card height
 const pctX = (px: number) => `${(px / FW) * 100}%`
 const pctY = (px: number) => `${(px / FH) * 100}%`
 
-type CardKey = 'panda-express' | 'baserate' | 'wingstop' | 'samsung' | 'capabilities'
+type CardKey = 'unfold' | 'panda-express' | 'baserate' | 'wingstop' | 'samsung' | 'capabilities'
 
 interface MoreWorkFooterProps {
   /** Slug of the case study currently being viewed; that card is removed. */
@@ -121,6 +123,35 @@ function CardFrame({
         {children}
       </div>
     </Link>
+  )
+}
+
+/* --- Unfold (charcoal, the two live app screens rebuilt in HTML) ------------ */
+
+function UnfoldCard() {
+  return (
+    <CardFrame href="/work/unfold" bg="#1c1a17" border="#3d3a36">
+      <div className={`pointer-events-none absolute inset-x-0 top-0 h-[62%] overflow-hidden ${ufFontVars}`}>
+        <div className="absolute inset-0 origin-center transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.06] [--s:0.36]">
+          <div className="absolute left-[54%] top-[12%] rotate-[6deg]">
+            <Phone><WordStudyScreen /></Phone>
+          </div>
+          <div className="absolute left-[14%] top-[18%] -rotate-[5deg]">
+            <Phone><ReaderScreen /></Phone>
+          </div>
+        </div>
+      </div>
+      <LabelCard
+        bg="#24211d"
+        border="#7ed3ae"
+        logo={
+          // eslint-disable-next-line @next/next/no-img-element
+          <img loading="lazy" decoding="async" src="/unfold/brand/unfold-mark-168.webp" alt="Unfold" className="h-[clamp(48px,15cqw,84px)] w-[clamp(48px,15cqw,84px)] rounded-[22%] shadow-lg" draggable={false} />
+        }
+        title="Unfold"
+        pills={['Strategy', 'UX', 'UI', 'Build', 'Launch']}
+      />
+    </CardFrame>
   )
 }
 
@@ -347,6 +378,7 @@ function CapabilitiesCard() {
 /* --- ordered card registry -------------------------------------------------- */
 
 const CARDS: { key: CardKey; node: React.ReactNode }[] = [
+  { key: 'unfold', node: <UnfoldCard /> },
   { key: 'panda-express', node: <PandaCard /> },
   { key: 'baserate', node: <BaserateCard /> },
   { key: 'wingstop', node: <WingstopCard /> },

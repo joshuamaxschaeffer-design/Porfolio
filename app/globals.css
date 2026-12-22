@@ -402,3 +402,27 @@ html[data-home-hero][data-home-name-shown] [data-nav-wordmark] {
   .uf-sheet { transform: translateY(0); }
   .uf-tap { opacity: 0; }
 }
+
+/* Unfold case study: book-guide drift, pipeline pulses, book photo marquee */
+@keyframes uf-browse {
+  0%, 10% { transform: translateY(0); }
+  45%, 60% { transform: translateY(-260px); }
+  92%, 100% { transform: translateY(0); }
+}
+@keyframes uf-flow {
+  0% { left: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes uf-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.uf-browse { animation: uf-browse 16s ease-in-out infinite; }
+.uf-flow { animation: uf-flow 6s linear infinite; }
+.uf-marquee { animation: uf-marquee 70s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .uf-browse, .uf-flow, .uf-marquee { animation: none; }
+  .uf-flow { display: none; }
+}

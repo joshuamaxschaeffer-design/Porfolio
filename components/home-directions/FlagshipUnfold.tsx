@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { ScrollVar } from './ScrollVar'
 import { LoopVideo } from './LoopVideo'
 import { unfold } from './content'
@@ -17,7 +18,7 @@ const PILLS = ['Strategy', 'UX', 'UI', 'Build', 'Launch']
  * fan of three store screens that opens as the band scrolls through the
  * viewport, and spreads further while the card is hovered (the same "hover the
  * card, the devices react" idea as Baserate and Panda). The whole band links
- * to the case study; only the card shows the pointer.
+ * to the case study at /work/unfold; only the card shows the pointer.
  */
 export function FlagshipUnfold() {
   const [cardHover, setCardHover] = useState(false)
@@ -42,7 +43,7 @@ export function FlagshipUnfold() {
         }}
       />
 
-      <a href={unfold.store} target="_blank" rel="noopener noreferrer" aria-label="Unfold on the App Store (opens in a new tab)" className="block cursor-default">
+      <Link href={unfold.href} aria-label="Unfold, designed and built, read the case study" className="block cursor-default">
         <div className="home-container pt-6 pb-16 md:py-24">
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-16">
             {/* LABEL CARD, same format as the Baserate and Panda cards */}
@@ -78,8 +79,8 @@ export function FlagshipUnfold() {
                 </ul>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span className="group inline-flex items-center gap-2 rounded-full bg-[#f5f2ed] px-5 py-2.5 text-sm font-semibold text-[#1c1a17]">
-                    See it on the App Store
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">↗</span>
+                    Case Study
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
                   <span className="flex items-center gap-2 text-[13px] text-[#d9d3ca]">
                     <span className="h-2 w-2 rounded-full bg-[#7ed3ae]" />
@@ -121,7 +122,7 @@ export function FlagshipUnfold() {
           <p className="mt-8 text-center text-[12px] text-[#8a847e] lg:text-left">{unfold.credit}</p>
           <p className="mt-1 text-center text-[11px] text-[#6b655f] lg:text-left">{scriptureCredit}</p>
         </div>
-      </a>
+      </Link>
     </ScrollVar>
   )
 }

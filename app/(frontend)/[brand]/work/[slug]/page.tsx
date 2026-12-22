@@ -4,6 +4,11 @@ import { asBrand, BRANDS } from '@/lib/brand'
 import { getCaseStudyBySlug, getAllCaseStudySlugsForBrand } from '@/lib/queries'
 import { BlockRenderer } from '@/components/BlockRenderer'
 import { MoreWorkFooter } from '@/components/blocks/shared/MoreWorkFooter'
+import { UnfoldCaseStudy } from '@/components/blocks/unfold/UnfoldCaseStudy'
+
+/** Unfold is built in code (no CMS row), so it can ship without touching the
+ *  shared CMS database. It lives on the personal brand only. */
+const UNFOLD = { slug: 'unfold', title: 'Unfold', client: 'Unfold', description: 'A Bible reading app for Neil Broere, redesigned, built and shipped end to end by Joshua Schaeffer. Word studies, book guides and Neil’s notes, live on the App Store.' }
 
 interface CaseStudyPageProps {
   params: Promise<{ brand: string; slug: string }>
@@ -18,12 +23,21 @@ export async function generateStaticParams() {
     const slugs = await getAllCaseStudySlugsForBrand(brand)
     for (const slug of slugs) params.push({ brand, slug })
   }
+  if (!params.some((p) => p.brand === 'personal' && p.slug === UNFOLD.slug)) params.push({ brand: 'personal', slug: UNFOLD.slug })
   return params
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { brand: rawBrand, slug } = await params
   const brand = asBrand(rawBrand)
+  if (brand === 'personal' && slug === UNFOLD.slug) {
+    return (
+      <article>
+        <UnfoldCaseStudy />
+        <MoreWorkFooter currentSlug={slug} />
+      </article>
+    )
+  }
   const cs = await getCaseStudyBySlug(slug, brand)
   if (!cs) notFound()
 
@@ -128,6 +142,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 export async function generateMetadata({ params }: CaseStudyPageProps) {
   const { brand: rawBrand, slug } = await params
   const brand = asBrand(rawBrand)
+  if (brand === 'personal' && slug === UNFOLD.slug) {
+    return { title: `${UNFOLD.title} — ${UNFOLD.client}`, description: UNFOLD.description }
+  }
   const cs = await getCaseStudyBySlug(slug, brand)
   if (!cs) return {}
   return {
