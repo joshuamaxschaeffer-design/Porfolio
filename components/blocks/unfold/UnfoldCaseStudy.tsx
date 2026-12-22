@@ -98,13 +98,7 @@ function OverviewSection() {
                 ))}
               </ul>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f5f2ed] px-6 py-3 text-[16px] font-medium text-[#1c1a17] transition-transform hover:scale-[0.97]">
-                See it on the App Store <span aria-hidden>↗</span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-              <span className="flex items-center gap-2 text-[15px] text-white/80"><span className="h-2 w-2 rounded-full bg-[#7ed3ae]" />Live now</span>
-            </div>
+            <p className="mt-9 flex items-center gap-2 text-[15px] text-white/80 md:text-[17px]"><span className="h-2 w-2 rounded-full bg-[#7ed3ae]" />Live now</p>
           </div>
 
           {/* The two live screens, overlapping, like the home page scene. */}
