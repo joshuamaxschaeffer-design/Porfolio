@@ -4,8 +4,8 @@
  * order stay the same. Preview only: these render at /home-options/{a,b,c}.
  *
  * Copy rules carried over from the Unfold case study: no em dashes, no
- * superlatives, precise attribution. KC made the Unfold logo, website and the
- * original app; Neil Broere owns Unfold. Never claim those for Joshua.
+ * superlatives, precise attribution. Neil Broere owns Unfold; never claim the
+ * Unfold logo or website for Joshua.
  * Numbers come from the case study data files (verified there).
  */
 
@@ -140,7 +140,7 @@ export const unfold = {
     { src: '/unfold/store/iphone-04.webp', alt: 'Commentary in the reader' },
     { src: '/unfold/store/iphone-05.webp', alt: 'Notes' },
   ],
-  credit: 'Original app, logo and website by KC. Unfold is owned by Neil Broere.',
+  credit: 'Unfold is owned by Neil Broere.',
   /** Checked Dec 21, 2026: live on the App Store, v1.1.0, seller Neil Broere. */
   store: 'https://apps.apple.com/us/app/unfold-bible/id6771157680',
   storeLabel: 'Live on the App Store',

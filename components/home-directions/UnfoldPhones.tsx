@@ -15,7 +15,7 @@ import { neilNote, reader, wordStudy } from './unfoldAppContent'
  * Screens are authored at the app's 393 x 852 frame and scaled with --s.
  */
 
-const C = {
+export const C = {
   primary: '#db4a2b',
   text: '#3a342e',
   text2: '#73685c',
@@ -57,14 +57,14 @@ export function Phone({ children, className = '', style }: { children: ReactNode
   )
 }
 
-function Icon({ d, size = 20, color = 'currentColor' }: { d: string; size?: number; color?: string }) {
+export function Icon({ d, size = 20, color = 'currentColor' }: { d: string; size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={d} />
     </svg>
   )
 }
-const I = {
+export const I = {
   search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
   back: 'M19 12H5M12 19l-7-7 7-7',
   bookmark: 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z',
@@ -75,9 +75,24 @@ const I = {
   note: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5',
   close: 'M18 6L6 18M6 6l12 12',
   type: 'M4 7V5h16v2M9 19h6M12 5v14',
+  pen: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  send: 'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+  scope: 'M10 10l-6 3 1 3 6-3zM11 13l9-5-2-5-9 5zM12 14v7M9 21l3-7 3 7',
+  info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',
+  updown: 'M7 15l5 5 5-5M7 9l5-5 5 5',
+  folder: 'M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  quote: 'M7 7h4v6H7l-1 4M15 7h4v6h-4l-1 4',
+  cal: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4',
+  image: 'M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15.5 9.5h.01',
+  clip: 'M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  mic: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
 }
 
-function TabBar({ active }: { active: 0 | 1 | 2 }) {
+export function TabBar({ active }: { active: 0 | 1 | 2 }) {
   const tabs = [
     { label: 'HOME', d: I.home },
     { label: 'BIBLE', d: I.book },

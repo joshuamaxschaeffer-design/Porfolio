@@ -6,9 +6,10 @@ import { LoopVideo } from '@/components/home-directions/LoopVideo'
 import { Phone, ReaderScreen, WordStudyScreen } from '@/components/home-directions/UnfoldPhones'
 import { ufFontVars } from '@/components/home-directions/unfoldFonts'
 import { scriptureCredit } from '@/components/home-directions/unfoldAppContent'
-import { BookBreakdownScreen } from './BookBreakdownScreen'
 import { BOOKS } from './books'
-import { STORE_URL, books, challenge, deepDive, outcomes, overview, reading, shipped } from './data'
+import { STORE_URL, books, deepDive, notes, outcomes, overview, readers, reading, shipped } from './data'
+import { NoteWritingScreen, PullToGuideScreen } from './AppDemos'
+import { PlayInView } from './PlayInView'
 
 /**
  * Unfold case study. Same editorial system as Panda and Baserate (br-*
@@ -26,8 +27,9 @@ const CREAM = '#fff6e8'
 
 const NAV_ITEMS: SectionNavItem[] = [
   { id: 'overview', title: 'Overview' },
-  { id: 'challenge', title: 'The Challenge' },
+  { id: 'readers', title: 'Who It’s For' },
   { id: 'reader', title: 'The Reader' },
+  { id: 'notes', title: 'Your Notes' },
   { id: 'deep-dive', title: 'Deep Dive' },
   { id: 'books', title: 'Book Guides' },
   { id: 'shipped', title: 'How It Shipped' },
@@ -116,22 +118,23 @@ function OverviewSection() {
   )
 }
 
-/* ── 2. Challenge ────────────────────────────────────────────────────────── */
+/* ── 2. Who it's for ─────────────────────────────────────────────────────── */
 
 const ICONS: Record<string, ReactNode> = {
-  redesign: <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />,
-  library: <path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.8 1-3.6 14.6-3.9-1z" />,
-  ship: <path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />,
+  understand: <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />,
+  neil: <path d="M15 10l5-3v10l-5-3zM3 7h12v10H3z" />,
+  rhythm: <path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4M8.5 15l2 2 4-4" />,
+  journal: <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />,
 }
 
-function ChallengeSection() {
+function ReadersSection() {
   return (
-    <section id="challenge" className="bg-[var(--br-bg-2)]">
+    <section id="readers" className="bg-[var(--br-bg-2)]">
       <div className="br-container pt-16 pb-20 md:pt-20 md:pb-[120px]">
-        <SectionHead title={challenge.heading} intro={challenge.intro} />
-        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-3 md:gap-[30px]">
-          {challenge.problems.map((p, i) => (
-            <Reveal key={p.title} delay={i * 90}>
+        <SectionHead eyebrow={readers.eyebrow} title={readers.heading} intro={readers.intro} />
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-[24px]">
+          {readers.values.map((p, i) => (
+            <Reveal key={p.title} delay={i * 90} className="h-full">
               <div className="flex h-full flex-col rounded-[var(--br-card-radius)] bg-white p-6 [box-shadow:var(--br-card-shadow)] md:p-7">
                 <span style={{ color: GREEN }}>
                   <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>{ICONS[p.icon]}</svg>
@@ -139,6 +142,23 @@ function ChallengeSection() {
                 <h3 className="mt-4 text-[20px] font-semibold leading-snug text-[var(--br-ink)] md:text-[22px]">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-normal text-[var(--br-muted)] md:text-base">{p.body}</p>
               </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal>
+          <p className="mt-16 br-data text-[13px] uppercase tracking-[0.14em] text-[var(--br-muted)] md:mt-20 md:text-[15px]">What readers say on the App Store</p>
+        </Reveal>
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-[24px]">
+          {readers.reviews.map((r, i) => (
+            <Reveal key={r.who} delay={i * 90} className="h-full">
+              <figure className="flex h-full flex-col justify-between rounded-[var(--br-card-radius)] border border-[#e5dcd1] p-6 md:p-7" style={{ background: CREAM }}>
+                <div>
+                  <span aria-hidden className="block text-[44px] leading-[0.6]" style={{ color: ORANGE, ...heading }}>“</span>
+                  <blockquote className="mt-4 text-[17px] leading-relaxed text-[var(--br-ink)] md:text-[18px]">{r.quote}</blockquote>
+                </div>
+                <figcaption className="br-data mt-5 text-[14px] text-[var(--br-muted)]">{r.who} · {r.date}</figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>
@@ -176,6 +196,38 @@ function ReaderSection() {
         </div>
         <div className="mx-auto [--s:0.62] sm:[--s:0.8] lg:[--s:0.96]">
           <Phone><ReaderScreen /></Phone>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ── 3b. Your notes ──────────────────────────────────────────────────────── */
+
+function NotesSection() {
+  return (
+    <section id="notes" className="overflow-hidden bg-white">
+      <div className="br-container grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-20">
+        <PlayInView className="order-2 mx-auto [--s:0.62] sm:[--s:0.8] lg:order-1 lg:[--s:0.96]">
+          <div aria-hidden>
+            <Phone><NoteWritingScreen /></Phone>
+          </div>
+        </PlayInView>
+        <div className="order-1 lg:order-2">
+          <SectionHead eyebrow={notes.eyebrow} title={notes.heading} intro={notes.intro} />
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+            {notes.steps.map((s, i) => (
+              <li key={s.n}>
+                <Reveal delay={i * 90} className="h-full">
+                  <div className="h-full rounded-[var(--br-card-radius)] border border-[#e5dcd1] p-5" style={{ background: CREAM }}>
+                    <p className="br-data text-[14px]" style={{ color: ORANGE }}>{s.n}</p>
+                    <p className="mt-2 text-[19px] font-semibold text-[var(--br-ink)]">{s.title}</p>
+                    <p className="mt-1 text-[15px] leading-normal text-[var(--br-muted)]">{s.body}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
@@ -263,9 +315,11 @@ function BooksSection() {
             <StatCounters stats={[{ value: 66, label: 'book guides, one for every book of the Bible', accent: ORANGE }]} className="mt-10 !grid-cols-1 md:!grid-cols-1" />
           </Reveal>
         </div>
-        <div className="mx-auto [--s:0.62] sm:[--s:0.8] lg:[--s:0.96]">
-          <Phone><BookBreakdownScreen /></Phone>
-        </div>
+        <PlayInView className="mx-auto [--s:0.62] sm:[--s:0.8] lg:[--s:0.96]">
+          <div aria-hidden>
+            <Phone><PullToGuideScreen /></Phone>
+          </div>
+        </PlayInView>
       </div>
       <div className="flex flex-col gap-3 pb-16 md:pb-24">
         <BookRow items={BOOKS.slice(0, half)} />
@@ -332,7 +386,7 @@ function OutcomesSection() {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-3">
+        <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2">
           {outcomes.credits.map((c, i) => (
             <Reveal key={c.who} delay={i * 90}>
               <div className="h-full rounded-[var(--br-card-radius)] border border-white/15 bg-white/[0.04] p-6 md:p-7">
@@ -368,8 +422,9 @@ export function UnfoldCaseStudy() {
     <article className={`br-article ${ufFontVars}`} style={{ background: CREAM }}>
       <SectionNav items={NAV_ITEMS} />
       <OverviewSection />
-      <ChallengeSection />
+      <ReadersSection />
       <ReaderSection />
+      <NotesSection />
       <DeepDiveSection />
       <BooksSection />
       <ShippedSection />

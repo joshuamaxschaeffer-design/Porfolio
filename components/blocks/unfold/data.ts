@@ -5,9 +5,9 @@
  *  - Neil's published notes (LegacyCo/unfold-resources, Dec 7, 2026);
  *  - Joshua's own project notes (launch day, review timeline, roles);
  *  - the App Store listing (checked Dec 21, 2026).
- * Counted Dec 22, 2026. No em dashes in page copy (Joshua's rule). Credit KC
- * for the original app, the logo and the website, and Neil as the owner and
- * the voice; never claim those for Joshua.
+ * Counted Dec 22, 2026. No em dashes in page copy (Joshua's rule). Neil is
+ * the owner and the voice; never claim the logo or the website for Joshua.
+ * Reader reviews are copied word for word from the App Store (Dec 22, 2026).
  */
 
 export const STORE_URL = 'https://apps.apple.com/us/app/unfold-bible/id6771157680'
@@ -19,26 +19,62 @@ export const overview = {
   scope: ['Product Strategy', 'UX', 'UI', 'Content System', 'Front + Back End', 'App Store Launch'],
 }
 
-export const challenge = {
-  heading: 'The Challenge',
+export const readers = {
+  eyebrow: 'Who it’s for',
+  heading: 'Built for Neil’s readers',
   intro:
-    'Unfold already existed: KC had built its first version for Neil. The work was to redesign and rebuild the whole app, and to add a study layer written in Neil’s voice, with one designer doing all of it.',
-  problems: [
+    'Neil Broere is a pastor, and the people who open Unfold come to read the Bible with him. The app puts his teaching inside the chapter they are reading, so they understand it, keep coming back, and write down what they learn.',
+  values: [
     {
-      icon: 'redesign',
-      title: 'Redesign a live app',
-      body: 'Every screen of the first version was redrawn, and the app was rebuilt underneath them, front end and back end.',
+      icon: 'understand',
+      title: 'Understand what you read',
+      body: 'Context and commentary in plain English, one tap from the verse. A hard chapter stops being a wall of text.',
     },
     {
-      icon: 'library',
-      title: 'Write a whole study library',
-      body: 'A study for 14,024 Hebrew and Greek words, each in Neil’s voice, each tied to the verses where the word appears.',
+      icon: 'neil',
+      title: 'Read with Neil',
+      body: 'Neil teaches through Scripture on video, inside the app, chapter by chapter. His welcome to new readers: “I’ll be reading it with you the whole way.”',
     },
     {
-      icon: 'ship',
-      title: 'One person, pixel to store',
-      body: 'Design, front end, back end, content and the App Store submission, carried by one designer working with AI agents.',
+      icon: 'rhythm',
+      title: 'Stay in it',
+      body: 'Readers choose the days they read and get a reminder on those days. The plan has no dates, so there is nothing to fall behind on.',
     },
+    {
+      icon: 'journal',
+      title: 'Keep what you learn',
+      body: 'A journal sits inside the reader. Tap a verse, write a note, and it stays with that verse.',
+    },
+  ],
+  reviews: [
+    {
+      quote: 'Each time I open the app to do some reading, I can’t help but notice that the app definitely “feels” cozier and warmer somehow than when I open the regular Bible app. It feels personal.',
+      who: 'JadeMolina',
+      date: 'Aug 19',
+    },
+    {
+      quote: 'After many months of trying to find the right app that helps me study AND retain AND understand God’s word, Unfold is the best app that i have found, and i plan on sticking with it for a very long time.',
+      who: 'poppyflowah',
+      date: 'Aug 14',
+    },
+    {
+      quote: 'I have been using this app exclusively for my Bible study needs and it has exceeded my expectations.',
+      who: 'Jen B (Painted Sky Farm)',
+      date: 'Oct 16',
+    },
+  ],
+}
+
+export const notes = {
+  eyebrow: 'Your notes',
+  heading: 'A note is two taps away',
+  intro:
+    'Readers write their own notes without leaving the chapter. Tap a verse, tap Journal, and start typing. The verse is already quoted at the top, the note saves as you type, and the verse keeps a line under it so you can find the note again.',
+  steps: [
+    { n: '01', title: 'Tap a verse', body: 'The verse lights up and a tray rises with highlights and actions.' },
+    { n: '02', title: 'Tap Journal', body: 'A note opens with the verse already quoted and the keyboard up.' },
+    { n: '03', title: 'Write', body: 'It saves as you type. Tap the check when you are done.' },
+    { n: '04', title: 'Find it again', body: 'The verse is underlined, and every note lives in the Journal tab.' },
   ],
 }
 
@@ -78,7 +114,7 @@ export const books = {
   eyebrow: 'Book guides',
   heading: 'Every book opens with a map',
   intro:
-    'Pull down on any chapter and the book’s guide appears behind it: a summary, where Jesus is in the book, the key verse, the outline, the author and the setting. All 66 books have one, each with its own photograph.',
+    'Pull down at the top of any chapter and the page slides away to show the book’s guide underneath: a summary, where Jesus is in the book, the key verse, the outline, the author and the setting. Tapping the book’s title does the same. All 66 books have one, each with its own photograph.',
 }
 
 export const shipped = {
@@ -94,7 +130,7 @@ export const shipped = {
     { n: '05', title: 'TestFlight, then the store', body: 'Nine feedback rounds with Neil.' },
   ],
   timeline: [
-    { date: 'Apr 2026', event: 'Redesign begins on top of the original app.' },
+    { date: 'Apr 2026', event: 'Design work begins.' },
     { date: 'Aug 4', event: 'The first App Store review comes back rejected. I found the cause and resubmitted a fixed build the same day.' },
     { date: 'Aug 11', event: 'Approved and released on the App Store.' },
     { date: 'Sep 7', event: 'Version 1.1.0 ships, and updates keep coming over the air.' },
@@ -113,7 +149,6 @@ export const outcomes = {
   ],
   credits: [
     { who: 'Joshua Schaeffer', did: 'Redesigned and rebuilt the app: UX, UI, front end, back end, the study library system and the App Store launch.' },
-    { who: 'KC', did: 'Built the original app, the logo and the Unfold website.' },
     { who: 'Neil Broere', did: 'Owns Unfold. The vision, the notes and the voice are his.' },
   ],
 }

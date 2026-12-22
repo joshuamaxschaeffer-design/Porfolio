@@ -31,15 +31,15 @@ function Rule({ label }: { label: string }) {
   )
 }
 
-export function BookBreakdownScreen() {
+export function BookBreakdownScreen({ scrollClassName = 'uf-browse', titleBottom = 40 }: { scrollClassName?: string; titleBottom?: number } = {}) {
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ background: bg, color: ink, '--sb': '#fff' } as CSSProperties}>
-      <div className="uf-browse">
+      <div className={scrollClassName}>
         <div className="relative h-[293px] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/unfold/app/psalms-header.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.6) 100%)' }} />
-          <div className="absolute bottom-[40px] left-[20px] text-white">
+          <div className="absolute left-[20px] text-white" style={{ bottom: titleBottom }}>
             <p className="text-[13px] uppercase tracking-[0.12em]">The book of</p>
             <p className="text-[54px] leading-[1]" style={display}>Psalms</p>
           </div>
